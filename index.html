@@ -2,74 +2,59 @@
 <html lang="ko">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
-  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
-  <meta name="apple-mobile-web-app-title" content="Tier1 워크북" />
-  <title>1주차 영어 뼈대·전환 워크북 (Day 1~5 · Tier 1) — 한·중 통합 로컬판 v4.1 | 第1周 英语核心框架练习册</title>
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-title" content="Couple Workbook" />
+  <title>부부 영어 뼈대·전환 워크북 허브 | 夫妻英语框架练习册</title>
   <style>
-    /* =========================================================================
-       STRICT v4.1 MINIMAL PAPER LIGHT THEME
-       NO EXTERNAL CDN, NO EMOJIS, NO NEON, NO GRADIENTS
-       ========================================================================= */
     :root {
-      --bg-paper: #FAF8F5;
-      --bg-card: #FFFFFF;
-      --bg-subtle: #F2EFEA;
-      --bg-hover: #E9E4DC;
-      --border: #E2DDD5;
-      --border-strong: #CCC5B9;
-      --ink: #23201C;
-      --muted: #6B655C;
-      --accent: #2C4A6B;
-      --accent-hover: #213852;
-      --accent-soft: #EEF3F8;
-      --accent-border: #C6D5E4;
-      --ochre: #8A5A19;
-      --ochre-bg: #FDF6EA;
-      --ochre-border: #E8D0A3;
-      --pass: #2B6A47;
-      --pass-bg: #EDF6F0;
-      --pass-border: #B8D9C5;
-      --fail: #9C3A3A;
-      --fail-bg: #FBEFEF;
-      --fail-border: #E5BCBC;
-      --radius: 8px;
-      --radius-lg: 10px;
+      --bg-paper: #f7f7f5;
+      --bg-card: #ffffff;
+      --bg-subtle: #f1f1ed;
+      --bg-soft: #fafaf8;
+      --bg-hover: #eaeae4;
+      --border: #e4e4e0;
+      --border-strong: #d4d4ce;
+      --ink: #1e2022;
+      --muted: #666a70;
+      --slate: #2f3437;
+      --slate-hover: #1f2326;
+      --sage: #3f7d58;
+      --sage-bg: #eef6f1;
+      --sage-border: #bddbc9;
+      --ochre: #a67521;
+      --ochre-bg: #fbf6eb;
+      --ochre-border: #e5cb94;
+      --brick: #b5453c;
+      --brick-bg: #fbefee;
+      --brick-border: #e8c2be;
+      --teal: #2e6f73;
+      --teal-bg: #ebf4f5;
+      --teal-border: #bdd8da;
     }
 
-    * {
-      box-sizing: border-box;
-      -webkit-tap-highlight-color: transparent;
-    }
+    * { box-sizing: border-box; }
+
+    html { -webkit-text-size-adjust: 100%; }
 
     body {
       margin: 0;
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Noto Sans CJK SC", "Noto Sans KR", "Apple SD Gothic Neo", "Microsoft YaHei", sans-serif;
+      font-family: "Pretendard", "Noto Sans KR", "PingFang SC", "Microsoft YaHei", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
       background-color: var(--bg-paper);
       color: var(--ink);
       line-height: 1.6;
       -webkit-font-smoothing: antialiased;
     }
 
-    button, input, textarea {
-      font-family: inherit;
-      touch-action: manipulation;
-    }
-
-    /* Prevent iPadOS Safari auto-zoom on input focus */
-    input[type="text"], textarea {
-      font-size: 16px;
-    }
-
+    button, a { font-family: inherit; touch-action: manipulation; }
     .hidden { display: none !important; }
 
-    /* Sticky Header */
     .sticky-header {
       position: sticky;
       top: 0;
       z-index: 40;
-      background-color: rgba(250, 248, 245, 0.97);
+      background-color: rgba(247, 247, 245, 0.96);
       border-bottom: 1px solid var(--border);
     }
 
@@ -80,18 +65,12 @@
     }
 
     .header-inner {
-      padding: 12px 16px 10px;
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-    }
-
-    .header-top {
+      padding: 16px 16px 14px;
       display: flex;
       flex-wrap: wrap;
       justify-content: space-between;
       align-items: center;
-      gap: 10px;
+      gap: 12px;
     }
 
     .brand-eyebrow {
@@ -104,7 +83,7 @@
 
     .brand-title {
       margin: 2px 0 0;
-      font-size: 17px;
+      font-size: 19px;
       font-weight: 700;
       color: var(--ink);
       letter-spacing: -0.01em;
@@ -112,7 +91,7 @@
 
     .brand-sub {
       margin: 2px 0 0;
-      font-size: 12px;
+      font-size: 12.5px;
       color: var(--muted);
     }
 
@@ -123,595 +102,264 @@
       gap: 6px;
     }
 
-    /* Segmented Controls (iPad >= 44px touch targets) */
-    .segmented {
+    .lang-toggle {
       display: inline-flex;
-      flex-wrap: wrap;
-      gap: 4px;
-      padding: 3px;
       background-color: var(--bg-subtle);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
+      border: 1px solid var(--border-strong);
+      border-radius: 6px;
+      padding: 2px;
     }
 
-    .seg-btn {
+    .lang-btn {
       border: none;
       background: transparent;
       color: var(--muted);
-      min-height: 38px;
-      padding: 0 12px;
-      border-radius: 6px;
-      font-size: 12.5px;
+      padding: 4px 10px;
+      border-radius: 4px;
+      font-size: 12px;
       font-weight: 600;
       cursor: pointer;
     }
-    .seg-btn:hover { color: var(--ink); }
-    .seg-btn.active {
-      background-color: var(--accent);
-      color: #FFFFFF;
+
+    .lang-btn.active {
+      background-color: var(--slate);
+      color: #ffffff;
     }
 
-    /* Buttons (Minimum 44px touch targets for iPad) */
     .btn {
       display: inline-flex;
       align-items: center;
       justify-content: center;
       gap: 5px;
-      min-height: 44px;
-      padding: 0 14px;
-      font-size: 13.5px;
+      padding: 6px 12px;
+      font-size: 12px;
       font-weight: 600;
       color: var(--ink);
       background-color: var(--bg-card);
       border: 1px solid var(--border-strong);
-      border-radius: var(--radius);
+      border-radius: 6px;
       cursor: pointer;
-      transition: background-color 0.12s ease, border-color 0.12s ease, color 0.12s ease;
+      text-decoration: none;
+      transition: background-color 0.12s ease, border-color 0.12s ease;
     }
-    .btn:hover { background-color: var(--bg-hover); }
-    .btn:active { background-color: var(--border); }
 
-    .btn-sm {
-      min-height: 44px;
-      padding: 0 12px;
-      font-size: 12.5px;
-    }
+    .btn:hover { background-color: var(--bg-hover); }
 
     .btn-primary {
-      background-color: var(--accent);
-      border-color: var(--accent);
-      color: #FFFFFF;
+      background-color: var(--slate);
+      border-color: var(--slate);
+      color: #ffffff;
     }
-    .btn-primary:hover { background-color: var(--accent-hover); border-color: var(--accent-hover); }
+    .btn-primary:hover { background-color: var(--slate-hover); border-color: var(--slate-hover); }
 
-    .btn-pass {
-      background-color: var(--pass-bg);
-      border-color: var(--pass-border);
-      color: var(--pass);
+    .btn-brick {
+      background-color: var(--brick-bg);
+      border-color: var(--brick-border);
+      color: var(--brick);
     }
-    .btn-pass:hover { background-color: #DFEFE5; }
+    .btn-brick:hover { background-color: #f5dfdd; }
 
-    .btn-fail {
-      background-color: var(--fail-bg);
-      border-color: var(--fail-border);
-      color: var(--fail);
-    }
-    .btn-fail:hover { background-color: #F6DFDF; }
+    main { padding: 20px 0 48px; }
+    .stack { display: flex; flex-direction: column; gap: 16px; }
 
-    .btn-ochre {
-      background-color: var(--ochre-bg);
-      border-color: var(--ochre-border);
-      color: var(--ochre);
-    }
-    .btn-ochre:hover { background-color: #F7EAD2; }
-
-    .btn-active {
-      background-color: var(--accent);
-      border-color: var(--accent);
-      color: #FFFFFF;
-    }
-
-    /* Live Session Feedback Bar */
-    .stats-bar {
-      display: grid;
-      grid-template-columns: repeat(4, minmax(0, 1fr));
-      gap: 8px;
-    }
-    @media (max-width: 640px) {
-      .stats-bar { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-    }
-
-    .stat-box {
+    .summary-bar {
       background-color: var(--bg-card);
       border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 8px 12px;
+      border-radius: 10px;
+      padding: 16px 20px;
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 12px;
+    }
+
+    @media (max-width: 720px) {
+      .summary-bar { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+
+    .metric {
+      background-color: var(--bg-soft);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 10px 12px;
+    }
+
+    .metric-label {
+      font-size: 11.5px;
+      font-weight: 600;
+      color: var(--muted);
+    }
+
+    .metric-val {
+      margin-top: 2px;
+      font-size: 18px;
+      font-weight: 700;
+      color: var(--ink);
+    }
+    .metric-val.sage { color: var(--sage); }
+    .metric-val.brick { color: var(--brick); }
+    .metric-val.teal { color: var(--teal); }
+
+    .progress-wrap {
+      background-color: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 14px 20px;
+    }
+
+    .progress-head {
       display: flex;
       justify-content: space-between;
       align-items: center;
       font-size: 12px;
       color: var(--muted);
-      font-weight: 500;
-    }
-    .stat-box strong {
-      font-size: 14.5px;
-      font-weight: 700;
-      color: var(--ink);
-    }
-    .stat-box strong.pass { color: var(--pass); }
-    .stat-box strong.fail { color: var(--fail); }
-    .stat-box strong.accent { color: var(--accent); }
-
-    /* Day Navigation Tabs */
-    .nav-tabs {
-      display: flex;
-      gap: 6px;
-      overflow-x: auto;
-      padding-bottom: 2px;
-    }
-
-    .day-tab {
-      flex-shrink: 0;
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      min-height: 44px;
-      padding: 0 13px;
-      font-size: 13px;
       font-weight: 600;
-      color: var(--ink);
-      background-color: var(--bg-card);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      cursor: pointer;
-    }
-    .day-tab:hover { background-color: var(--bg-hover); }
-    .day-tab.active {
-      background-color: var(--accent);
-      border-color: var(--accent);
-      color: #FFFFFF;
-    }
-    .day-tab.weak-tab {
-      color: var(--fail);
-      border-color: var(--fail-border);
-    }
-    .day-tab.weak-tab.active {
-      background-color: var(--fail);
-      border-color: var(--fail);
-      color: #FFFFFF;
+      margin-bottom: 8px;
     }
 
-    .tab-badge {
-      font-size: 10.5px;
-      font-weight: 700;
-      padding: 2px 5px;
-      border-radius: 4px;
+    .progress-track {
+      width: 100%;
+      height: 8px;
       background-color: var(--bg-subtle);
-      color: var(--muted);
+      border-radius: 999px;
+      overflow: hidden;
     }
-    .tab-badge.r1 { background-color: var(--pass-bg); color: var(--pass); }
-    .tab-badge.r2 { background-color: var(--ochre-bg); color: var(--ochre); }
-    .day-tab.active .tab-badge { background-color: rgba(255, 255, 255, 0.22); color: #FFFFFF; }
 
-    /* Main Content Layout */
-    main { padding: 18px 0 48px; }
-    .stack { display: flex; flex-direction: column; gap: 16px; }
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background-color: var(--sage);
+      transition: width 0.25s ease;
+    }
 
-    .paper-card {
+    .week-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 14px;
+    }
+
+    @media (max-width: 760px) {
+      .week-grid { grid-template-columns: 1fr; }
+    }
+
+    .week-card {
       background-color: var(--bg-card);
       border: 1px solid var(--border);
-      border-radius: var(--radius-lg);
+      border-radius: 10px;
       padding: 18px 20px;
-    }
-    .paper-card.flush { padding: 0; overflow: hidden; }
-
-    .section-head {
       display: flex;
-      flex-wrap: wrap;
+      flex-direction: column;
       justify-content: space-between;
-      align-items: flex-end;
-      gap: 10px;
-      padding-bottom: 12px;
-      margin-bottom: 14px;
-      border-bottom: 1px solid var(--border);
+      gap: 14px;
+      transition: border-color 0.12s ease, background-color 0.12s ease;
     }
 
-    .eyebrow {
-      display: block;
+    .week-card.ready:hover {
+      border-color: var(--border-strong);
+      background-color: #fcfcfb;
+    }
+
+    .week-card.pending {
+      background-color: var(--bg-soft);
+      opacity: 0.78;
+    }
+
+    .card-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 10px;
+    }
+
+    .tier-badge {
+      display: inline-block;
+      padding: 2px 8px;
       font-size: 11px;
       font-weight: 700;
-      letter-spacing: 0.06em;
-      color: var(--muted);
-      text-transform: uppercase;
+      border-radius: 4px;
+      background-color: var(--bg-subtle);
+      border: 1px solid var(--border);
+      color: var(--slate);
     }
 
-    .section-title {
-      margin: 2px 0 0;
+    .status-pill {
+      display: inline-block;
+      padding: 2px 8px;
+      font-size: 11px;
+      font-weight: 700;
+      border-radius: 4px;
+    }
+
+    .status-pill.live {
+      background-color: var(--sage-bg);
+      border: 1px solid var(--sage-border);
+      color: var(--sage);
+    }
+
+    .status-pill.wait {
+      background-color: var(--ochre-bg);
+      border: 1px solid var(--ochre-border);
+      color: var(--ochre);
+    }
+
+    .week-title {
+      margin: 8px 0 4px;
       font-size: 16px;
       font-weight: 700;
       color: var(--ink);
     }
 
-    /* Grids */
-    .grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
-    .grid-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
-    @media (max-width: 760px) {
-      .grid-2, .grid-3 { grid-template-columns: 1fr; }
-    }
-
-    /* Trophy Shelf */
-    .trophy-shelf {
-      background-color: var(--bg-card);
-      border: 1px solid var(--border);
-      border-radius: var(--radius-lg);
-      padding: 12px 16px;
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: space-between;
-      align-items: center;
-      gap: 10px;
-    }
-    .shelf-chips { display: flex; flex-wrap: wrap; gap: 6px; }
-    .shelf-chip {
-      padding: 4px 10px;
-      font-size: 12px;
-      font-weight: 600;
-      border-radius: 6px;
-      background-color: var(--bg-subtle);
-      border: 1px solid var(--border);
-      color: var(--muted);
-    }
-    .shelf-chip.r1 { background-color: var(--pass-bg); border-color: var(--pass-border); color: var(--pass); }
-    .shelf-chip.r2 { background-color: var(--ochre-bg); border-color: var(--ochre-border); color: var(--ochre); }
-    .shelf-note { font-size: 12px; color: var(--muted); }
-
-    /* Sub Boxes & Formulas */
-    .sub-box {
-      background-color: var(--bg-paper);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 12px 14px;
-    }
-    .formula-badge {
-      display: inline-block;
-      padding: 2px 8px;
-      font-size: 11px;
-      font-weight: 700;
-      color: var(--accent);
-      background-color: var(--accent-soft);
-      border: 1px solid var(--accent-border);
-      border-radius: 4px;
-      margin-bottom: 8px;
-    }
-    .formula-code {
-      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
-      font-size: 13px;
-      font-weight: 600;
-      color: var(--ink);
-      background-color: var(--bg-card);
-      border: 1px solid var(--border);
-      border-radius: 6px;
-      padding: 8px 10px;
-      margin-bottom: 8px;
-      word-break: break-word;
-    }
-    .formula-note {
+    .week-desc {
       margin: 0;
       font-size: 12.5px;
       color: var(--muted);
     }
 
-    /* Controls Row */
-    .controls-row {
+    .day-dots {
       display: flex;
       flex-wrap: wrap;
-      justify-content: space-between;
-      align-items: center;
-      gap: 8px;
-      margin-bottom: 12px;
+      gap: 5px;
+      margin-top: 10px;
     }
 
-    /* Drill Stage */
-    .drill-stage {
-      background-color: var(--bg-paper);
-      border: 1px solid var(--border);
-      border-radius: var(--radius-lg);
-      padding: 18px;
-    }
-
-    .stage-meta {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      font-size: 12.5px;
-      color: var(--muted);
-      font-weight: 600;
-      margin-bottom: 8px;
-    }
-    .timer-text { color: var(--accent); font-weight: 700; }
-
-    .timer-track {
-      width: 100%;
-      height: 7px;
-      background-color: #E6E1D8;
-      border-radius: 999px;
-      overflow: hidden;
-      margin-bottom: 14px;
-    }
-    .timer-fill {
-      height: 100%;
-      width: 100%;
-      background-color: var(--accent);
-      transition: width 0.1s linear;
-    }
-    .timer-fill.urgent { background-color: var(--ochre); }
-
-    .origin-badge {
-      display: inline-block;
-      padding: 2px 8px;
+    .day-chip {
+      padding: 2px 7px;
       font-size: 11px;
-      font-weight: 700;
-      color: var(--muted);
-      background-color: var(--bg-card);
-      border: 1px solid var(--border);
+      font-weight: 600;
       border-radius: 4px;
-      margin-bottom: 8px;
+      background-color: var(--bg-subtle);
+      border: 1px solid var(--border);
+      color: var(--muted);
     }
-    .origin-badge.new-tag {
-      color: var(--ochre);
-      background-color: var(--ochre-bg);
-      border-color: var(--ochre-border);
-    }
+    .day-chip.r1 { background-color: var(--sage-bg); border-color: var(--sage-border); color: var(--sage); }
+    .day-chip.r2 { background-color: var(--ochre-bg); border-color: var(--ochre-border); color: var(--ochre); }
 
-    .prompt-text {
-      font-size: 20px;
-      font-weight: 700;
-      color: var(--ink);
-      line-height: 1.45;
-      margin-bottom: 8px;
-    }
-
-    .hint-badge {
-      display: inline-block;
-      padding: 4px 10px;
-      margin-bottom: 10px;
-      font-size: 12.5px;
-      font-weight: 600;
-      color: var(--ochre);
-      background-color: var(--ochre-bg);
-      border: 1px solid var(--ochre-border);
-      border-radius: 6px;
-    }
-
-    .optional-input-row {
-      display: flex;
-      gap: 8px;
-      margin: 10px 0 12px;
-      flex-wrap: wrap;
-    }
-    .text-input {
-      flex: 1;
-      min-width: 220px;
-      min-height: 44px;
-      padding: 8px 12px;
-      font-size: 16px;
-      color: var(--ink);
-      background-color: var(--bg-card);
-      border: 1px solid var(--border-strong);
-      border-radius: var(--radius);
-      outline: none;
-    }
-    .text-input:focus { border-color: var(--accent); }
-
-    .answer-box {
-      background-color: var(--bg-card);
-      border: 1px dashed var(--border-strong);
-      border-radius: var(--radius);
-      padding: 14px 16px;
-      min-height: 86px;
-      display: flex;
-      flex-direction: column;
-      justify-content: center;
-      margin: 10px 0 16px;
-    }
-    .answer-box.revealed {
-      background-color: var(--ochre-bg);
-      border-style: solid;
-      border-color: var(--ochre-border);
-    }
-    .en-placeholder { font-size: 13px; color: var(--muted); }
-    .en-answer { font-size: 18px; font-weight: 700; color: var(--accent); }
-    .grammar-tip {
-      margin-top: 6px;
-      font-size: 13px;
-      color: var(--ink);
-      background-color: rgba(255, 255, 255, 0.72);
-      padding: 6px 10px;
-      border-radius: 6px;
-      border-left: 3px solid var(--ochre);
-    }
-    .input-feedback {
-      margin-top: 6px;
-      font-size: 12.5px;
-      font-weight: 600;
-    }
-    .input-feedback.ok { color: var(--pass); }
-    .input-feedback.no { color: var(--fail); }
-
-    .action-bar {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-      align-items: center;
-    }
-
-    /* Collapsible Relay List */
-    .warmup-trigger {
-      width: 100%;
-      padding: 14px 20px;
-      background-color: var(--bg-card);
-      border: none;
+    .card-footer {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      text-align: left;
-      cursor: pointer;
-      min-height: 56px;
-    }
-    .warmup-trigger:hover { background-color: var(--bg-paper); }
-    .warmup-body {
-      padding: 14px 20px 18px;
+      gap: 8px;
+      padding-top: 12px;
       border-top: 1px solid var(--border);
     }
 
-    .relay-item {
-      background-color: var(--bg-paper);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 10px 12px;
+    .card-stats {
       display: flex;
-      justify-content: space-between;
-      align-items: center;
       gap: 10px;
-    }
-    .relay-en { font-size: 14px; font-weight: 600; color: var(--ink); }
-    .relay-sub { font-size: 12.5px; color: var(--muted); margin-top: 2px; }
-    .mask-en {
-      border-radius: 4px;
-      transition: background-color 0.12s ease, color 0.12s ease;
-    }
-    .blind-on .mask-en:not(.is-revealed) {
-      background-color: #E2DDD5;
-      color: transparent !important;
-      user-select: none;
-      cursor: pointer;
-      padding: 0 6px;
-    }
-    .blind-on .mask-en.is-revealed {
-      background-color: var(--ochre-bg);
-      color: var(--ink);
-      padding: 0 4px;
-      cursor: pointer;
-    }
-
-    /* Quiz Cards */
-    .quiz-card {
-      background-color: var(--bg-paper);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 14px;
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-    }
-    .quiz-tag {
-      display: inline-block;
-      align-self: flex-start;
-      padding: 2px 8px;
-      font-size: 11px;
-      font-weight: 700;
-      color: var(--accent);
-      background-color: var(--accent-soft);
-      border: 1px solid var(--accent-border);
-      border-radius: 4px;
-    }
-    .quiz-prompt { font-size: 14px; font-weight: 600; color: var(--ink); }
-    .mcq-list { display: flex; flex-direction: column; gap: 6px; }
-    .mcq-opt {
-      width: 100%;
-      min-height: 44px;
-      text-align: left;
-      padding: 9px 12px;
-      font-size: 13.5px;
-      font-weight: 500;
-      color: var(--ink);
-      background-color: var(--bg-card);
-      border: 1px solid var(--border);
-      border-radius: 6px;
-      cursor: pointer;
-    }
-    .mcq-opt:hover { background-color: var(--bg-hover); }
-    .mcq-opt.selected { background-color: var(--accent); border-color: var(--accent); color: #FFFFFF; }
-    .mcq-opt.correct { background-color: var(--pass-bg); border-color: var(--pass); color: var(--pass); font-weight: 700; }
-    .mcq-opt.wrong { background-color: var(--fail-bg); border-color: var(--fail); color: var(--fail); }
-
-    .chip-tray {
-      min-height: 44px;
-      padding: 6px 8px;
-      background-color: var(--bg-card);
-      border: 1px solid var(--border-strong);
-      border-radius: 6px;
-      display: flex;
-      flex-wrap: wrap;
-      gap: 6px;
-      align-items: center;
-    }
-    .chip-pool { display: flex; flex-wrap: wrap; gap: 6px; }
-    .chip {
-      min-height: 40px;
-      padding: 0 11px;
-      font-size: 13px;
+      font-size: 12px;
+      color: var(--muted);
       font-weight: 600;
-      background-color: var(--bg-card);
-      border: 1px solid var(--border-strong);
-      border-radius: 5px;
-      color: var(--ink);
-      cursor: pointer;
     }
-    .chip:hover { background-color: var(--bg-hover); }
-    .chip.picked { background-color: var(--ochre-bg); border-color: var(--ochre-border); color: var(--ochre); }
-    .chip:disabled { background-color: var(--bg-subtle); border-color: var(--border); color: #B4AEA4; cursor: not-allowed; }
+    .card-stats strong { color: var(--ink); }
+    .card-stats strong.brick { color: var(--brick); }
 
-    .quiz-fb { padding: 8px 11px; border-radius: 6px; font-size: 12.5px; }
-    .quiz-fb.ok { background-color: var(--pass-bg); border: 1px solid var(--pass-border); color: var(--pass); }
-    .quiz-fb.no { background-color: var(--fail-bg); border: 1px solid var(--fail-border); color: var(--fail); }
-    .quiz-fb .exp { color: var(--ink); margin-top: 3px; }
-
-    /* Weakness Box */
-    .weak-item {
-      background-color: var(--bg-paper);
+    .notice-box {
+      background-color: var(--bg-card);
       border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 12px 14px;
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: space-between;
-      align-items: center;
-      gap: 10px;
+      border-radius: 10px;
+      padding: 14px 18px;
+      font-size: 12.5px;
+      color: var(--muted);
     }
-
-    /* Modals & Toast */
-    .modal-backdrop {
-      position: fixed;
-      inset: 0;
-      z-index: 60;
-      background-color: rgba(35, 32, 28, 0.45);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      padding: 16px;
-    }
-    .modal-card {
-      width: 100%;
-      max-width: 480px;
-      background-color: var(--bg-card);
-      border: 2px solid var(--border-strong);
-      border-radius: var(--radius-lg);
-      padding: 22px;
-      text-align: center;
-    }
-    .cert-badge {
-      display: inline-block;
-      padding: 3px 10px;
-      font-size: 11px;
-      font-weight: 700;
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
-      border-radius: 4px;
-      margin-bottom: 10px;
-    }
-    .cert-badge.r1 { color: var(--pass); background-color: var(--pass-bg); border: 1px solid var(--pass-border); }
-    .cert-badge.r2 { color: var(--ochre); background-color: var(--ochre-bg); border: 1px solid var(--ochre-border); }
 
     .toast {
       position: fixed;
@@ -719,10 +367,10 @@
       right: 20px;
       z-index: 70;
       background-color: var(--ink);
-      color: #FFFFFF;
-      padding: 10px 15px;
+      color: #ffffff;
+      padding: 9px 14px;
       border-radius: 6px;
-      font-size: 13px;
+      font-size: 12.5px;
       font-weight: 500;
       opacity: 0;
       transform: translateY(6px);
@@ -741,1583 +389,367 @@
   </style>
 </head>
 <body>
-  <input type="file" id="importFileInput" accept=".json" class="hidden" />
+  <input type="file" id="importAllInput" accept=".json" class="hidden" />
   <div id="toast" class="toast"></div>
 
   <header class="sticky-header">
     <div class="container header-inner">
-      <div class="header-top">
-        <div>
-          <div class="brand-eyebrow" id="hdrEyebrow">WEEK 1 · TIER 1 MINIMUM SKELETON · BILINGUAL LOCAL v4.1</div>
-          <h1 class="brand-title" id="hdrTitle">1주차 영어 뼈대·전환 워크북 (Day 1~5 · Tier 1)</h1>
-          <div class="brand-sub" id="hdrSub">순수 로컬 오프라인판 · 78개 동일 영어 문장 한·중 즉시 전환</div>
-        </div>
-        <div class="header-utils">
-          <!-- TOP LANGUAGE TOGGLE -->
-          <div class="segmented" id="langToggleGroup" aria-label="Language toggle">
-            <button type="button" class="seg-btn active" data-lang="ko" onclick="setLanguage('ko')">한국어</button>
-            <button type="button" class="seg-btn" data-lang="zh" onclick="setLanguage('zh')">中文简体</button>
-          </div>
-          <button type="button" class="btn btn-sm" id="muteBtn" onclick="toggleMute()">효과음 ON</button>
-          <button type="button" class="btn btn-sm" id="backupBtn" onclick="openBackupModal()">백업 / 가져오기</button>
-          <button type="button" class="btn btn-sm btn-fail" id="resetBtn" onclick="handleResetAll()">초기화</button>
-        </div>
+      <div>
+        <div class="brand-eyebrow" id="hdrEyebrow">5-TIER CUMULATIVE WORKBOOK HUB · v4.1</div>
+        <h1 class="brand-title" id="hdrTitle">부부 영어 뼈대·전환 워크북 통합 목차</h1>
+        <div class="brand-sub" id="hdrSub">한 번 배포로 1~7주차 자동 연결 · 기기별 로컬 누적 저장</div>
       </div>
-
-      <!-- Instant Session Feedback Bar -->
-      <div class="stats-bar">
-        <div class="stat-box"><span id="lblStatAcc">이번 라운드 정답률</span><strong id="statAcc" class="accent">0%</strong></div>
-        <div class="stat-box"><span id="lblStatCombo">현재 콤보</span><strong id="statCombo">0</strong></div>
-        <div class="stat-box"><span id="lblStatTrophy">달성 트로피</span><strong id="statTrophy" class="pass">0 / 10</strong></div>
-        <div class="stat-box"><span id="lblStatWeak">약점 수집함</span><strong id="statWeak" class="fail">0</strong></div>
+      <div class="header-utils">
+        <div class="lang-toggle" role="group" aria-label="Language">
+          <button type="button" class="lang-btn" id="btnKo" onclick="setLang('ko')">한국어</button>
+          <button type="button" class="lang-btn" id="btnZh" onclick="setLang('zh')">中文简体</button>
+        </div>
+        <button type="button" class="btn" id="btnExport" onclick="exportAllJSON()">전체 백업</button>
+        <button type="button" class="btn" id="btnImport" onclick="document.getElementById('importAllInput').click()">전체 복원</button>
+        <button type="button" class="btn btn-brick" id="btnReset" onclick="handleResetAll()">전체 초기화</button>
       </div>
-
-      <!-- Day Tabs -->
-      <nav id="dayTabs" class="nav-tabs"></nav>
     </div>
   </header>
 
   <main class="container">
     <div class="stack">
-      <!-- Trophy Shelf -->
-      <div class="trophy-shelf">
-        <div id="trophyShelf" class="shelf-chips"></div>
-        <div class="shelf-note" id="shelfNote">1회독: 70%+ (5.0s 이하) / 2회독: 85%+ (1.2s)</div>
-      </div>
-
-      <!-- Main Day View -->
-      <div id="dayView" class="stack">
-        <!-- Step 1: Core Formulas -->
-        <section class="paper-card">
-          <div class="section-head">
-            <div>
-              <span class="eyebrow" id="eyebrowFormula">STEP 1 · CORE FORMULAS</span>
-              <h2 id="dayHeading" class="section-title">Day 1</h2>
-            </div>
-          </div>
-          <div id="formulaGrid" class="grid-3"></div>
-        </section>
-
-        <!-- Step 2: 4-Mode Reflex Drill Engine -->
-        <section class="paper-card">
-          <div class="section-head">
-            <div>
-              <span class="eyebrow" id="eyebrowDrill">STEP 2 · REFLEX DRILL v4.1</span>
-              <h2 class="section-title" id="drillSectionTitle">4모드 타이머 반사 도장</h2>
-            </div>
-            <div style="display:flex; gap:8px; align-items:center; flex-wrap:wrap;">
-              <button type="button" id="inputModeBtn" class="btn btn-sm" onclick="toggleInputMode()">타자 입력 OFF</button>
-              <button type="button" id="shuffleBtn" class="btn btn-sm btn-primary" onclick="shuffleDeck(true)">셔플</button>
-            </div>
-          </div>
-
-          <div class="controls-row">
-            <div id="modeGroup" class="segmented">
-              <button type="button" class="seg-btn active" data-mode="daily" id="modeDailyBtn">당일 전체</button>
-              <button type="button" class="seg-btn" data-mode="weekly" id="modeWeeklyBtn">주간 전체</button>
-              <button type="button" class="seg-btn" data-mode="mix" id="modeMixBtn">누적 믹스</button>
-              <button type="button" class="seg-btn" data-mode="unseen" id="modeUnseenBtn">당일 미출제 신규</button>
-            </div>
-            <div id="speedGroup" class="segmented">
-              <button type="button" class="seg-btn active" data-sec="10">10.0s</button>
-              <button type="button" class="seg-btn" data-sec="5">5.0s</button>
-              <button type="button" class="seg-btn" data-sec="1.2">1.2s</button>
-              <button type="button" class="seg-btn" data-sec="0" id="speedUnlimitedBtn">무제한</button>
-            </div>
-          </div>
-
-          <div class="drill-stage">
-            <div class="stage-meta">
-              <span id="drillProgress">문장 1 / 16</span>
-              <span id="drillTimerText" class="timer-text">남은 시간: 10.0s</span>
-            </div>
-            <div class="timer-track">
-              <div id="drillTimerFill" class="timer-fill"></div>
-            </div>
-
-            <div id="drillOriginBadge" class="origin-badge">Day 1</div>
-            <div id="drillPrompt" class="prompt-text"></div>
-            <div id="drillHintBadge" class="hint-badge hidden"></div>
-
-            <!-- Optional Typing Input (iPad safe 16px) -->
-            <div id="typingRow" class="optional-input-row hidden">
-              <input type="text" id="drillTypingInput" class="text-input" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" onkeydown="if(event.key==='Enter') checkTypedDrill()" />
-              <button type="button" class="btn btn-primary" id="checkTypedBtn" onclick="checkTypedDrill()">채점</button>
-            </div>
-
-            <div id="drillAnswerBox" class="answer-box">
-              <div id="drillPlaceholder" class="en-placeholder"></div>
-              <div id="drillEnAnswer" class="en-answer hidden"></div>
-              <div id="drillTypedFeedback" class="input-feedback hidden"></div>
-              <div id="drillTip" class="grammar-tip hidden"></div>
-            </div>
-
-            <div class="action-bar">
-              <button type="button" class="btn btn-primary" id="startTimerBtn" onclick="startTimer()">타이머 시작</button>
-              <button type="button" class="btn" id="revealBtn" onclick="revealAnswer()">정답 보기</button>
-              <button type="button" class="btn btn-pass" id="judgeOBtn" onclick="judgeCard(true)">맞혔다 (O)</button>
-              <button type="button" class="btn btn-fail" id="judgeXBtn" onclick="judgeCard(false)">놓쳤다 (X · 약점저장)</button>
-              <button type="button" class="btn" id="speakBtn" onclick="speakCurrent()">발음 듣기</button>
-              <button type="button" class="btn" id="nextBtn" onclick="nextCard()">다음 문장</button>
-            </div>
-          </div>
-        </section>
-
-        <!-- Step 3: Pattern Relay -->
-        <section class="paper-card flush">
-          <button type="button" class="warmup-trigger" onclick="toggleRelay()">
-            <div>
-              <span class="eyebrow">STEP 3 · PATTERN RELAY</span>
-              <div id="relayTriggerTitle" style="font-size:14.5px; font-weight:700; margin-top:2px;">당일 전체 문장 한눈에 보기 (영어 가리기로 자가 점검)</div>
-            </div>
-            <span id="relayToggleText" class="btn btn-sm">펼치기</span>
-          </button>
-          <div id="relayBody" class="warmup-body hidden">
-            <div style="margin-bottom:12px; display:flex; justify-content:flex-end;">
-              <button type="button" id="blindBtn" class="btn btn-sm" onclick="toggleBlindMode()">영어 가리기 OFF</button>
-            </div>
-            <div id="relayGrid" class="grid-2"></div>
-          </div>
-        </section>
-
-        <!-- Step 4: 3-Type Mixed Daily Quiz -->
-        <section class="paper-card">
-          <div class="section-head">
-            <div>
-              <span class="eyebrow">STEP 4 · MIXED QUIZ</span>
-              <h2 class="section-title" id="quizSectionTitle">일일 3종 혼합 퀴즈 (객관식 · 오류 수정 · 어순 배열)</h2>
-            </div>
-            <div style="display:flex; gap:8px; align-items:center; flex-wrap:wrap;">
-              <span id="quizScorePill" class="stat-box hidden" style="padding:6px 12px;"><span id="lblQuizScore">점수</span>&nbsp;<strong id="quizScoreText">0/6</strong></span>
-              <button type="button" class="btn btn-sm btn-primary" id="gradeAllBtn" onclick="gradeAllQuizzes()">전체 채점</button>
-              <button type="button" class="btn btn-sm" id="resetQuizBtn" onclick="resetDayQuizzes()">퀴즈 초기화</button>
-            </div>
-          </div>
-          <div id="quizGrid" class="grid-2"></div>
-        </section>
-      </div>
-
-      <!-- Weakness Box View -->
-      <section id="weakView" class="paper-card hidden">
-        <div class="section-head">
-          <div>
-            <span class="eyebrow" style="color:var(--fail);">WEAKNESS BOX</span>
-            <h2 class="section-title" id="weakTitle">약점 수집함 (X 표시 문장 집중 복습)</h2>
-          </div>
-          <div style="display:flex; gap:8px; flex-wrap:wrap;">
-            <button type="button" class="btn btn-sm btn-ochre" id="retryWeakBtn" onclick="practiceWeaknesses()">약점 일괄 재도전</button>
-            <button type="button" class="btn btn-sm" id="weakBlindBtn" onclick="toggleWeakBlind()">영어 가리기 OFF</button>
-            <button type="button" class="btn btn-sm btn-primary" id="backToDayBtn" onclick="switchToDay(state.activeDay)">학습 화면으로</button>
-          </div>
+      <section class="summary-bar">
+        <div class="metric">
+          <div class="metric-label" id="lblActiveWeeks">활성 주차</div>
+          <div class="metric-val teal" id="valActiveWeeks">0 / 6</div>
         </div>
-        <div id="weakList" class="stack" style="gap:10px;"></div>
+        <div class="metric">
+          <div class="metric-label" id="lblTrophies">누적 트로피</div>
+          <div class="metric-val sage" id="valTrophies">0 / 0</div>
+        </div>
+        <div class="metric">
+          <div class="metric-label" id="lblWeak">전체 약점함</div>
+          <div class="metric-val brick" id="valWeak">0</div>
+        </div>
+        <div class="metric">
+          <div class="metric-label" id="lblRate">달성률</div>
+          <div class="metric-val" id="valRate">0%</div>
+        </div>
       </section>
+
+      <section class="progress-wrap">
+        <div class="progress-head">
+          <span id="lblProgress">전체 1·2회독 달성 진행률</span>
+          <span id="valProgressText">0%</span>
+        </div>
+        <div class="progress-track">
+          <div class="progress-fill" id="progressFill"></div>
+        </div>
+      </section>
+
+      <section id="weekGrid" class="week-grid"></section>
+
+      <section class="notice-box" id="noticeBox"></section>
     </div>
   </main>
 
   <footer id="footerText">
-    1주차 영어 뼈대·전환 워크북 (Day 1~5 · Tier 1) — 한·중 통합 로컬판 v4.1
+    5-Tier 영어 뼈대·전환 워크북 통합 허브 · v4.1 · Minimalist Paper Edition
   </footer>
 
-  <!-- Trophy Modal -->
-  <div id="trophyModal" class="modal-backdrop hidden">
-    <div class="modal-card">
-      <div id="modalCertBadge" class="cert-badge r1">1ST PASS</div>
-      <h3 id="modalTitle" style="margin:0 0 8px; font-size:19px;">달성 완료</h3>
-      <p id="modalDesc" style="margin:0 0 18px; font-size:14px; color:var(--muted);"></p>
-      <button type="button" class="btn btn-primary" style="width:100%;" id="modalOkBtn" onclick="closeModal('trophyModal')">확인</button>
-    </div>
-  </div>
-
-  <!-- JSON Backup / Import Modal -->
-  <div id="backupModal" class="modal-backdrop hidden">
-    <div class="modal-card" style="text-align:left;">
-      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px;">
-        <h3 id="backupModalTitle" style="margin:0; font-size:16px;">로컬 데이터 백업 / 가져오기 (JSON)</h3>
-        <button type="button" class="btn btn-sm" id="backupCloseBtn" onclick="closeModal('backupModal')">닫기</button>
-      </div>
-      <p id="backupModalDesc" style="margin:0 0 12px; font-size:13px; color:var(--muted);"></p>
-      <div style="display:flex; gap:8px; flex-wrap:wrap; margin-bottom:12px;">
-        <button type="button" class="btn btn-primary" style="flex:1;" id="exportJsonBtn" onclick="exportJSON()">JSON 내보내기</button>
-        <button type="button" class="btn" style="flex:1;" id="importJsonBtn" onclick="triggerImportJSON()">JSON 가져오기</button>
-      </div>
-      <div id="backupStatus" style="font-size:12px; color:var(--muted);"></div>
-    </div>
-  </div>
-
   <script>
-    // =========================================================================
-    // 1. BILINGUAL UI DICTIONARY (KO / ZH-CN)
-    // =========================================================================
-    const STORAGE_KEY = "scm_eng_workbook_week1_bilingual_v4_1";
-    const DAYS = [1, 2, 3, 4, 5];
+    const LANG_KEY = "couple_workbook_lang";
+    const isHttp = location.protocol === "http:" || location.protocol === "https:";
+
+    const WEEKS = [
+      {
+        num: 1, file: "week1.html", storageKey: "scm_eng_workbook_week1_v4_1",
+        tier: "Tier 1", days: [1, 2, 3, 4, 5], optional: false,
+        titleKo: "1주차 (Day 1~5) · 최소 골격",
+        titleZh: "第1周 (Day 1~5) · 最小句型骨架",
+        descKo: "be동사 · 일반동사 현재/-s · 부정/의문 · 명령/제안/부가의문",
+        descZh: "be动词 · 一般动词现在/-s · 否定/疑问 · 祈使/建议/反意疑问"
+      },
+      {
+        num: 2, file: "week2.html", storageKey: "scm_eng_workbook_week2_v4_1",
+        tier: "Tier 2 · 전반", days: [6, 7, 8, 9, 10], optional: false,
+        titleKo: "2주차 (Day 6~10) · 단순과거 · 단순미래",
+        titleZh: "第2周 (Day 6~10) · 一般过去 · 一般将来",
+        descKo: "규칙·불규칙 과거 · was/were · didn't/Did · will · be going to",
+        descZh: "规则/不规则过去 · was/were · didn't/Did · will · be going to"
+      },
+      {
+        num: 3, file: "week3.html", storageKey: "scm_eng_workbook_week3_v4_1",
+        tier: "Tier 2 · 후반", days: [11, 12, 13, 14, 15], optional: false,
+        titleKo: "3주차 (Day 11~15) · 진행형 · 기초 조동사",
+        titleZh: "第3周 (Day 11~15) · 进行时 · 基础情态动词",
+        descKo: "현재진행 · 과거진행 · can/could · should/must/have to",
+        descZh: "现在进行 · 过去进行 · can/could · should/must/have to"
+      },
+      {
+        num: 4, file: "week4.html", storageKey: "scm_eng_workbook_week4_v4_1",
+        tier: "Tier 3", days: [16, 17, 18, 19, 20], optional: false,
+        titleKo: "4주차 (Day 16~20) · 현재완료 · 수동태",
+        titleZh: "第4周 (Day 16~20) · 现在完成 · 被动语态",
+        descKo: "have/has + p.p. · 단순과거 대비 · be + p.p. · 조동사 수동태",
+        descZh: "have/has + p.p. · 对比一般过去 · be + p.p. · 情态被动"
+      },
+      {
+        num: 5, file: "week5.html", storageKey: "scm_eng_workbook_week5_v4_1",
+        tier: "Tier 4", days: [21, 22, 23, 24, 25], optional: false,
+        titleKo: "5주차 (Day 21~25) · 관사 · 수량 · 수식 · 비교",
+        titleZh: "第5周 (Day 21~25) · 冠词 · 量词 · 修饰 · 比较",
+        descKo: "관사 · 수량사 · 대명사 · 형용사/부사 · 전치사 · 비교 구문",
+        descZh: "冠词 · 数量词 · 代词 · 形容词/副词 · 介词 · 比较结构"
+      },
+      {
+        num: 6, file: "week6.html", storageKey: "scm_eng_workbook_week6_v4_1",
+        tier: "Tier 5-1", days: [26, 27, 28, 29, 30], optional: false,
+        titleKo: "6주차 (Day 26~30) · 준동사 · 절 · 관계사",
+        titleZh: "第6周 (Day 26~30) · 非谓语 · 从句 · 关系词",
+        descKo: "to부정사 · 동명사 · 명사절/부사절 · 관계사 조합",
+        descZh: "不定式 · 动名词 · 名词/状语从句 · 关系从句组合"
+      },
+      {
+        num: 7, file: "week7.html", storageKey: "scm_eng_workbook_week7_v4_1",
+        tier: "Tier 5-2", days: [31, 32, 33, 34, 35], optional: true,
+        titleKo: "7주차 (Day 31~35) · 분사 · 가정법 · 특수구문",
+        titleZh: "第7周 (Day 31~35) · 分词 · 虚拟语气 · 特殊句型",
+        descKo: "분사·분사구문 · 가정법 · 강조/도치/생략 (예비 슬롯)",
+        descZh: "分词/分词结构 · 虚拟语气 · 强调/倒装/省略（预留）"
+      }
+    ];
 
     const UI = {
       ko: {
-        docTitle: "1주차 영어 뼈대·전환 워크북 (Day 1~5 · Tier 1) — 한·중 통합 로컬판 v4.1",
-        hdrTitle: "1주차 영어 뼈대·전환 워크북 (Day 1~5 · Tier 1)",
-        hdrSub: "순수 로컬 오프라인판 · 78개 동일 영어 문장 한·중 즉시 전환",
-        soundOn: "효과음 ON",
-        soundOff: "효과음 OFF",
-        backupBtn: "백업 / 가져오기",
-        resetBtn: "초기화",
-        statAcc: "이번 라운드 정답률",
-        statCombo: "현재 콤보",
-        statTrophy: "달성 트로피",
-        statWeak: "약점 수집함",
-        weakTab: "약점함",
-        shelfNote: "1회독: 70%+ (5.0s 이하) / 2회독: 85%+ (1.2s)",
-        r1: "1회독 달성",
-        r2: "2회독 마스터",
-        notPassed: "미달성",
-        drillTitle: "4모드 타이머 반사 도장",
-        typingOn: "타자 입력 ON",
-        typingOff: "타자 입력 OFF",
-        shuffle: "셔플",
-        modeDaily: "당일 전체",
-        modeWeekly: "주간 전체",
-        modeMix: "누적 믹스",
-        modeUnseen: "당일 미출제 신규",
-        unlimited: "무제한",
-        unlimitedRunning: "무제한 진행 중",
-        sentence: "문장",
-        timeLeft: "남은 시간",
-        typingPlaceholder: "영문 입력 후 Enter 또는 채점...",
-        checkBtn: "채점",
-        placeholder: "타이머 안에 소리 내어 말한 뒤 [정답 보기]로 확인하세요.",
-        startTimer: "타이머 시작",
-        reveal: "정답 보기",
-        timeUpReveal: "시간 종료 · 정답 표시됨",
-        judgeO: "맞혔다 (O)",
-        judgeX: "놓쳤다 (X · 약점저장)",
-        speak: "발음 듣기",
-        speakShort: "발음",
-        next: "다음 문장",
-        hintPrefix: "힌트",
-        relayTrigger: "당일 전체 문장 한눈에 보기 (영어 가리기로 자가 점검)",
-        fold: "접기",
-        unfold: "펼치기",
-        blindOn: "영어 가리기 ON",
-        blindOff: "영어 가리기 OFF",
-        quizTitle: "일일 3종 혼합 퀴즈 (객관식 · 오류 수정 · 어순 배열)",
-        quizScore: "점수",
-        gradeAll: "전체 채점",
-        resetQuiz: "퀴즈 초기화",
-        typeChoice: "객관식",
-        typeFix: "오류 수정",
-        typeScramble: "어순 배열",
-        chipHint: "아래 단어 블록을 순서대로 누르세요",
-        clearChip: "다시 배열",
-        fixPlaceholder: "올바른 전체 영문을 입력하세요...",
-        correctLabel: "정답",
-        modelLabel: "모범 답안",
-        weakTitle: "약점 수집함 (X 표시 문장 집중 복습)",
-        retryWeak: "약점 일괄 재도전",
-        backToDay: "학습 화면으로",
-        noWeak: "현재 저장된 약점 문장이 없습니다.",
-        resolved: "해결 완료",
-        footer: "1주차 영어 뼈대·전환 워크북 (Day 1~5 · Tier 1) — 한·중 통합 로컬판 v4.1 · 오프라인 단독 실행",
-        confirm: "확인",
-        close: "닫기",
-        backupTitle: "로컬 데이터 백업 / 가져오기 (JSON)",
-        backupDesc: "모든 학습 기록과 언어 설정은 현재 기기의 브라우저(localStorage)에만 저장됩니다. 언제든 JSON 파일로 내보내거나 가져올 수 있습니다.",
-        exportJson: "JSON 내보내기",
-        importJson: "JSON 가져오기",
-        storageKeyLabel: "저장소 키",
-        toastShuffled: (n) => `총 ${n}문장을 새로 셔플했습니다.`,
-        toastWeakSaved: "약점 수집함에 저장되었습니다.",
-        toastWeakResolved: "약점 문장을 해결했습니다.",
-        toastNoWeak: "재도전할 약점 문장이 없습니다.",
-        toastWeakLoaded: (n) => `약점 문장 ${n}개를 불러왔습니다.`,
-        toastTypedOk: "정확합니다!",
-        toastTypedNo: (v) => `내 입력: ${v || "(빈칸)"} — 정답을 확인하세요.`,
-        toastQuizReset: "현재 일차 퀴즈를 초기화했습니다.",
-        toastQuizGraded: (d, ok, tot, pct) => `Day ${d} 퀴즈 점수: ${ok} / ${tot} (${pct}%)`,
-        toastExported: "JSON 백업 파일을 내보냈습니다.",
-        toastImported: "학습 기록을 불러왔습니다.",
-        toastInvalidJson: "올바른 JSON 파일이 아닙니다.",
-        toastResetArm: "한 번 더 누르면 로컬 기록이 초기화됩니다.",
-        toastResetDone: "로컬 기록이 초기화되었습니다.",
-        toastNoTts: "이 브라우저는 음성 읽기를 지원하지 않습니다.",
-        modalR1Title: (d) => `Day ${d} 1회독 달성`,
-        modalR1Desc: (pct, sec) => `당일 전체 반사 도장에서 정답률 ${pct}% (${sec}s)를 기록했습니다.`,
-        modalR2Title: (d) => `Day ${d} 2회독 마스터`,
-        modalR2Desc: (pct) => `1.2s 초고속 반사 도장에서 정답률 ${pct}%를 달성했습니다.`
+        eyebrow: "5-TIER CUMULATIVE WORKBOOK HUB · v4.1",
+        title: "부부 영어 뼈대·전환 워크북 통합 목차",
+        sub: "단일 주소로 1~7주차 자동 연결 · 기기별 브라우저 로컬 누적 저장",
+        exportBtn: "전체 백업",
+        importBtn: "전체 복원",
+        resetBtn: "전체 초기화",
+        activeWeeks: "활성 주차",
+        trophies: "누적 트로피",
+        weak: "전체 약점함",
+        rate: "달성률",
+        progress: "전체 1·2회독 달성 진행률",
+        live: "학습 가능",
+        wait: "업로드 대기",
+        openBtn: "열기",
+        waitBtn: "준비 중",
+        trophyLbl: "트로피",
+        weakLbl: "약점",
+        noticeHttp: "새 주차 파일(예: week5.html)을 같은 GitHub 저장소 루트에 올리면 index.html 수정 없이 자동으로 카드가 활성화됩니다. 선택한 언어(한국어/中文简体)는 모든 주차에 자동 전달됩니다.",
+        noticeFile: "로컬 파일(file://) 환경에서는 브라우저 보안 정책상 파일 존재 자동 감지가 제한되어 1~6주차를 클릭 가능 상태로 표시합니다. 실제 배포(GitHub Pages HTTPS)에서는 업로드된 파일만 자동 활성화됩니다.",
+        footer: "5-Tier 영어 뼈대·전환 워크북 통합 허브 · v4.1 · Minimalist Paper Edition",
+        toastExport: "전체 주차 기록(JSON)을 내보냈습니다.",
+        toastImport: "전체 주차 기록을 복원했습니다.",
+        toastBadJson: "올바른 통합 백업 JSON 파일이 아닙니다.",
+        toastResetArm: "한 번 더 누르면 모든 주차 기록이 초기화됩니다.",
+        toastResetDone: "모든 주차 기록을 초기화했습니다."
       },
       zh: {
-        docTitle: "第1周 英语核心框架练习册 (Day 1~5 · Tier 1) — 中韩双语本地版 v4.1",
-        hdrTitle: "第1周 英语核心框架练习册 (Day 1~5 · Tier 1)",
-        hdrSub: "纯本地离线版 · 78句相同英文中韩即时切换",
-        soundOn: "音效 开",
-        soundOff: "音效 关",
-        backupBtn: "备份 / 导入",
-        resetBtn: "重置",
-        statAcc: "本轮正确率",
-        statCombo: "当前连击",
-        statTrophy: "达标奖杯",
-        statWeak: "错题本",
-        weakTab: "错题本",
-        shelfNote: "1轮达标：70%+ (5.0s以内) / 2轮精通：85%+ (1.2s)",
-        r1: "1轮达标",
-        r2: "2轮精通",
-        notPassed: "未达成",
-        drillTitle: "四模式倒计时反射训练",
-        typingOn: "打字输入 开",
-        typingOff: "打字输入 关",
-        shuffle: "打乱顺序",
-        modeDaily: "当日全部",
-        modeWeekly: "本周全部",
-        modeMix: "累计混合",
-        modeUnseen: "当日新题",
-        unlimited: "无限制",
-        unlimitedRunning: "无限制计时中",
-        sentence: "句子",
-        timeLeft: "剩余时间",
-        typingPlaceholder: "输入英文后按回车或点击核对...",
-        checkBtn: "核对",
-        placeholder: "在倒计时内大声说出英文，然后点击 [查看答案] 核对。",
-        startTimer: "开始计时",
-        reveal: "查看答案",
-        timeUpReveal: "时间到 · 已显示答案",
-        judgeO: "答对了 (O)",
-        judgeX: "没答出 (X · 存错题)",
-        speak: "朗读发音",
-        speakShort: "朗读",
-        next: "下一句",
-        hintPrefix: "提示",
-        relayTrigger: "当日全部例句一览（隐藏英文自测）",
-        fold: "收起",
-        unfold: "展开",
-        blindOn: "隐藏英文 开",
-        blindOff: "隐藏英文 关",
-        quizTitle: "每日三型综合测验（选择 · 改错 · 拼装）",
-        quizScore: "得分",
-        gradeAll: "全部批改",
-        resetQuiz: "重置测验",
-        typeChoice: "选择题",
-        typeFix: "改错题",
-        typeScramble: "拼装题",
-        chipHint: "按顺序点击下方单词块",
-        clearChip: "重排",
-        fixPlaceholder: "输入完整正确英文...",
-        correctLabel: "正确",
-        modelLabel: "参考答案",
-        weakTitle: "错题本（标记 X 的句子集中复习）",
-        retryWeak: "一键重练错题",
-        backToDay: "返回学习",
-        noWeak: "当前错题本为空，继续保持。",
-        resolved: "已掌握",
-        footer: "第1周 英语核心框架练习册 (Day 1~5 · Tier 1) — 中韩双语本地版 v4.1 · 离线独立运行",
-        confirm: "确定",
-        close: "关闭",
-        backupTitle: "本地数据备份 / 导入 (JSON)",
-        backupDesc: "所有学习记录与语言偏好仅保存在当前设备的浏览器（localStorage）中，可随时导出或导入 JSON 文件。",
-        exportJson: "导出 JSON",
-        importJson: "导入 JSON",
-        storageKeyLabel: "存储键",
-        toastShuffled: (n) => `已打乱顺序，共 ${n} 句。`,
-        toastWeakSaved: "已存入错题本。",
-        toastWeakResolved: "已从错题本移除。",
-        toastNoWeak: "当前没有可重练的错题。",
-        toastWeakLoaded: (n) => `已载入 ${n} 道错题开始重练。`,
-        toastTypedOk: "输入正确！",
-        toastTypedNo: (v) => `你的输入：${v || "(空)"} — 请对照参考答案。`,
-        toastQuizReset: "本页测验已重置。",
-        toastQuizGraded: (d, ok, tot, pct) => `Day ${d} 测验得分：${ok} / ${tot} (${pct}%)`,
-        toastExported: "已导出 JSON 备份文件。",
-        toastImported: "已成功导入学习记录。",
-        toastInvalidJson: "无效的 JSON 文件。",
-        toastResetArm: "再次点击将清空所有本地记录。",
-        toastResetDone: "本地记录已重置。",
-        toastNoTts: "当前浏览器不支持语音朗读。",
-        modalR1Title: (d) => `Day ${d} 1轮达标`,
-        modalR1Desc: (pct, sec) => `在当日全部模式中获得 ${pct}% 正确率（${sec}s）。`,
-        modalR2Title: (d) => `Day ${d} 2轮精通`,
-        modalR2Desc: (pct) => `在 1.2s 极速模式下获得 ${pct}% 正确率！`
+        eyebrow: "5-TIER 累计英语骨架练习册汇总页 · v4.1",
+        title: "夫妻英语骨架·转换练习册总目录",
+        sub: "一个网址自动连接第1~7周 · 各设备浏览器本地累计保存",
+        exportBtn: "全部备份",
+        importBtn: "全部恢复",
+        resetBtn: "全部重置",
+        activeWeeks: "已上线周数",
+        trophies: "累计奖杯",
+        weak: "全部错题本",
+        rate: "完成率",
+        progress: "全部 1·2 轮通关进度",
+        live: "可学习",
+        wait: "待上传",
+        openBtn: "打开",
+        waitBtn: "筹备中",
+        trophyLbl: "奖杯",
+        weakLbl: "错题",
+        noticeHttp: "后续将新周次文件（如 week5.html）上传至同一 GitHub 仓库根目录后，无需修改 index.html 即可自动启用对应卡片。所选语言（한국어/中文简体）会自动同步至各周。",
+        noticeFile: "当前为本地文件（file://）打开模式，受浏览器安全限制无法自动检测文件是否存在，故开放第1~6周链接；部署至 GitHub Pages（HTTPS）后将自动识别已上传文件。",
+        footer: "5-Tier 英语骨架·转换练习册汇总页 · v4.1 · 极简纸感版",
+        toastExport: "已导出全部周次学习记录（JSON）。",
+        toastImport: "已恢复全部周次学习记录。",
+        toastBadJson: "不是有效的汇总备份 JSON 文件。",
+        toastResetArm: "再次点击将清空所有周次的学习记录。",
+        toastResetDone: "已清空所有周次学习记录。"
       }
     };
 
-    // =========================================================================
-    // 2. WEEK 1 CURRICULUM DATA (EXACTLY 78 UNIQUE ENGLISH SENTENCES, KO + ZH-CN)
-    // =========================================================================
-    const CURRICULUM = {
-      1: {
-        sub: { ko: "be동사 골격", zh: "be动词骨架" },
-        title: {
-          ko: "Day 1. S + be + 명사/형용사 (평서 · 부정 · 의문)",
-          zh: "Day 1. S + be + 名词/形容词（肯定 · 否定 · 疑问）"
-        },
-        formulas: [
-          {
-            badge: { ko: "평서문", zh: "肯定句" },
-            code: "S + am / is / are + N/Adj",
-            note: {
-              ko: "영어는 S-V-C 어순이며 형용사 앞에도 반드시 am/is/are를 넣습니다.",
-              zh: "中文说“我很忙”没有动词，但英文形容词前必须加 am / is / are。"
-            }
-          },
-          {
-            badge: { ko: "부정문", zh: "否定句" },
-            code: "S + am not / isn't / aren't + N/Adj",
-            note: {
-              ko: "be동사 상태 문장은 don't가 아니라 be동사 뒤에 not을 붙입니다.",
-              zh: "直接在 be 动词后加 not；切忌说 I not busy 或 I don't busy。"
-            }
-          },
-          {
-            badge: { ko: "의문문", zh: "疑问句" },
-            code: "Am / Is / Are + S + N/Adj?",
-            note: {
-              ko: "be동사를 문장 맨 앞으로 꺼내어 질문을 만듭니다.",
-              zh: "把 be 动词提前到句首即可提问，不要只靠句尾升调。"
-            }
-          }
-        ],
-        items: [
-          { tag: { ko: "Day 1 · be 평서", zh: "Day 1 · be肯定" }, ko: "나는 지금 바쁘다.", zh: "我现在很忙。", en: "I am busy now.", tip: { ko: "어순 SV(be)+형용사: I busy now (X) -> I am busy now.", zh: "易错点：切忌漏掉 be 动词说成 I busy now。" } },
-          { tag: { ko: "Day 1 · be 평서", zh: "Day 1 · be肯定" }, ko: "그는 의사이다.", zh: "他是一名医生。", en: "He is a doctor.", tip: { ko: "가산 단수 직업 명사 앞에는 부정관사 a를 빠뜨리지 않습니다.", zh: "易错点：可数单数职业名词前别漏掉不定冠词 a。" } },
-          { tag: { ko: "Day 1 · be 평서", zh: "Day 1 · be肯定" }, ko: "그녀는 매우 친절하다.", zh: "她很友善。", en: "She is very kind.", tip: { ko: "be동사(is)와 형용사(kind) 연결, do/does 사용 금지.", zh: "易错点：形容词 kind 前必须加 is，切忌说 She very kind。" } },
-          { tag: { ko: "Day 1 · be 평서", zh: "Day 1 · be肯定" }, ko: "우리는 준비되었다.", zh: "我们准备好了。", en: "We are ready.", tip: { ko: "복수 주어 We는 are와 결합합니다. ready는 형용사입니다.", zh: "易错点：ready 是形容词，复数主语 We 必须配 are。" } },
-          { tag: { ko: "Day 1 · be 평서", zh: "Day 1 · be肯定" }, ko: "그들은 내 친구들이다.", zh: "他们是我的朋友。", en: "They are my friends.", tip: { ko: "복수 주어 They + are + 복수 명사 friends(-s 필수).", zh: "易错点：复数主语配 are，friend 记得加复数 -s。" } },
-          { tag: { ko: "Day 1 · be 평서", zh: "Day 1 · be肯定" }, ko: "오늘은 춥다.", zh: "今天天气很冷。", en: "It is cold today.", tip: { ko: "날씨는 영어에서 It is + 형용사 어순으로 표현합니다.", zh: "易错点：英文描述天气用 It is 开头，形容词 cold 前必有 is。" } },
-          { tag: { ko: "Day 1 · be 평서", zh: "Day 1 · be肯定" }, ko: "이 가방은 무겁다.", zh: "这个包很重。", en: "This bag is heavy.", tip: { ko: "단수 명사 주어 This bag은 is와 결합합니다.", zh: "易错点：单数名词 This bag 后配 is，不要漏掉。" } },
-          { tag: { ko: "Day 1 · be 평서", zh: "Day 1 · be肯定" }, ko: "사무실은 오늘 조용하다.", zh: "办公室今天很安静。", en: "The office is quiet today.", tip: { ko: "특정 사무실(The office) + is + 형용사 quiet.", zh: "易错点：quiet 是形容词，必须用 is 连接。" } },
-          { tag: { ko: "Day 1 · be 부정", zh: "Day 1 · be否定" }, ko: "나는 오늘 피곤하지 않다.", zh: "我今天不累。", en: "I am not tired today.", tip: { ko: "형용사 tired 부정은 don't가 아니라 am not입니다.", zh: "易错点：tired 是形容词，否定用 am not，不要用 don't。" } },
-          { tag: { ko: "Day 1 · be 부정", zh: "Day 1 · be否定" }, ko: "그는 지금 집에 없다.", zh: "他现在不在家。", en: "He isn't at home now.", tip: { ko: "장소 존재(~에 있다/없다) 역시 be동사로 표현합니다.", zh: "易错点：表示“在某地”也用 be 动词，否定为 isn't at home。" } },
-          { tag: { ko: "Day 1 · be 부정", zh: "Day 1 · be否定" }, ko: "저 상자들은 비어 있지 않다.", zh: "那些箱子不空。", en: "Those boxes aren't empty.", tip: { ko: "복수 주어 Those boxes(-es) + aren't + 형용사 empty.", zh: "易错点：复数名词 boxes 配 aren't，empty 前不加 do。" } },
-          { tag: { ko: "Day 1 · be 부정", zh: "Day 1 · be否定" }, ko: "이 계획은 단순하지 않다.", zh: "这个计划不简单。", en: "This plan isn't simple.", tip: { ko: "단수 주어 This plan + isn't + simple.", zh: "易错点：simple 是形容词，否定用 isn't。" } },
-          { tag: { ko: "Day 1 · be 의문", zh: "Day 1 · be疑问" }, ko: "너는 지금 바쁘니?", zh: "你现在忙吗？", en: "Are you busy now?", tip: { ko: "be동사 의문문: Are를 주어 you 앞으로 이동.", zh: "易错点：提问把 Are 放句首，切忌直译 You busy now?" } },
-          { tag: { ko: "Day 1 · be 의문", zh: "Day 1 · be疑问" }, ko: "그녀는 너의 선생님이니?", zh: "她是你的老师吗？", en: "Is she your teacher?", tip: { ko: "3인칭 단수 she 의문문은 Is로 시작합니다.", zh: "易错点：单数主语 she 提问用 Is 提前。" } },
-          { tag: { ko: "Day 1 · be 의문", zh: "Day 1 · be疑问" }, ko: "문이 열려 있니?", zh: "门开着吗？", en: "Is the door open?", tip: { ko: "open은 여기서 상태 형용사(열려 있는)이므로 Is 사용.", zh: "易错点：open 在此作形容词“开着的”，用 Is 提问。" } },
-          { tag: { ko: "Day 1 · be 의문", zh: "Day 1 · be疑问" }, ko: "샘플들은 준비되었니?", zh: "样品准备好了吗？", en: "Are the samples ready?", tip: { ko: "복수 주어 samples(-s)에는 반드시 Are를 씁니다.", zh: "易错点：复数 samples 必须配 Are 提前。" } }
-        ],
-        quizzes: [
-          { type: "choice", prompt: { ko: "'나는 지금 바쁘다'의 올바른 문장은?", zh: "“我现在很忙”的正确表达是？" }, options: ["I am busy now.", "I busy now.", "I very busy now.", "I do busy now."], answers: ["I am busy now."], exp: { ko: "형용사 busy 앞에는 반드시 be동사 am이 와야 합니다.", zh: "形容词 busy 前必须加 be 动词 am。" } },
-          { type: "choice", prompt: { ko: "'저 상자들은 비어 있지 않다'의 올바른 문장은?", zh: "“那些箱子不空”的正确表达是？" }, options: ["Those boxes aren't empty.", "Those boxes don't empty.", "Those boxes isn't empty.", "Those boxes not empty."], answers: ["Those boxes aren't empty."], exp: { ko: "복수 주어의 형용사 부정은 aren't입니다.", zh: "复数主语配 aren't，形容词否定不能用 don't。" } },
-          { type: "fix", prompt: { ko: "오류 수정: She very kind today. (올바른 전체 문장)", zh: "改错：She very kind today.（请写出完整正确句子）" }, answers: ["She is very kind today."], exp: { ko: "주어 She 뒤에 be동사 is가 반드시 필요합니다.", zh: "中文易漏 be 动词，She 后必须加 is。" } },
-          { type: "fix", prompt: { ko: "오류 수정: You busy now? (올바른 의문문)", zh: "改错：You busy now?（请写出完整正确疑问句）" }, answers: ["Are you busy now?"], exp: { ko: "be동사 의문문은 Are를 문장 맨 앞으로 보냅니다.", zh: "be 动词疑问句必须把 Are 提前到句首。" } },
-          { type: "scramble", prompt: { ko: "그는 내 친구이니?", zh: "他是我的朋友吗？" }, chips: ["Is", "he", "my", "friend?"], answers: ["Is he my friend?"], exp: { ko: "단수 주어 의문문 어순: Is + he + my friend?", zh: "单数主语疑问句：Is + he + my friend?" } },
-          { type: "scramble", prompt: { ko: "우리는 오늘 준비되었다.", zh: "我们今天准备好了。" }, chips: ["We", "are", "ready", "today."], answers: ["We are ready today."], exp: { ko: "We + are + ready + today.", zh: "We + are + ready + today." } }
-        ]
-      },
-      2: {
-        sub: { ko: "일반동사 현재·-s", zh: "实义动词现在时" },
-        title: {
-          ko: "Day 2. S + V 일반동사 현재형 (3인칭 단수 -s / -es)",
-          zh: "Day 2. S + V 一般现在时（含第三人称单数 -s / -es）"
-        },
-        formulas: [
-          {
-            badge: { ko: "기본 주어", zh: "基本人称" },
-            code: "I / You / We / They + V원형 + O",
-            note: {
-              ko: "SVO 어순(주어+동사+목적어)으로 습관·일상을 말하며 동사원형을 씁니다.",
-              zh: "表达日常习惯和经常性动作，动词保持原形。"
-            }
-          },
-          {
-            badge: { ko: "3인칭 단수 -s/-es", zh: "三单必加 -s/-es" },
-            code: "He / She / It + V-s / V-es + O",
-            note: {
-              ko: "주어가 3인칭 단수(he/she/it/단수 명사)면 동사에 반드시 -s/-es를 붙입니다.",
-              zh: "中文动词不变形，但英文三单主语后动词必须加 -s 或 -es。"
-            }
-          },
-          {
-            badge: { ko: "be 중복 금지", zh: "切忌多加 be" },
-            code: "He works (O) / He is works (X)",
-            note: {
-              ko: "일반동사가 이미 있는 현재형 문장에 am/is/are를 중복해서 넣지 않습니다.",
-              zh: "已有实义动词时，前面绝对不能多加 am/is/are。"
-            }
-          }
-        ],
-        items: [
-          { tag: { ko: "Day 2 · 기본 평서", zh: "Day 2 · 基本肯定" }, ko: "나는 매일 이메일을 확인한다.", zh: "我每天检查邮件。", en: "I check emails daily.", tip: { ko: "SVO 어순: I + check + emails + daily(시간 부사는 끝).", zh: "易错点：I 后用动词原形 check，emails 常用复数。" } },
-          { tag: { ko: "Day 2 · 기본 평서", zh: "Day 2 · 基本肯定" }, ko: "우리는 자주 커피를 마신다.", zh: "我们经常喝咖啡。", en: "We drink coffee often.", tip: { ko: "We는 동사원형 drink, coffee는 불가산 명사(-s 금지).", zh: "易错点：We 后用原形 drink，coffee 不可数不加 -s。" } },
-          { tag: { ko: "Day 2 · 기본 평서", zh: "Day 2 · 基本肯定" }, ko: "그들은 여기서 일한다.", zh: "他们在这里工作。", en: "They work here.", tip: { ko: "They are work (X) -> be동사 없이 They work.", zh: "易错点：They 后用原形 work，切忌多加 are。" } },
-          { tag: { ko: "Day 2 · 기본 평서", zh: "Day 2 · 基本肯定" }, ko: "너는 매일 일찍 일어난다.", zh: "你每天早起。", en: "You get up early every day.", tip: { ko: "You + 동사원형 get up + 시간 부사.", zh: "易错点：You 后用原形 get。" } },
-          { tag: { ko: "Day 2 · 3인칭 -s", zh: "Day 2 · 三单 -s" }, ko: "그는 매일 이메일을 확인한다.", zh: "他每天检查邮件。", en: "He checks emails daily.", tip: { ko: "3인칭 단수 He 뒤에서는 check -> checks.", zh: "易错点：第三人称单数 He 后 check 必须加 -s -> checks。" } },
-          { tag: { ko: "Day 2 · 3인칭 -s", zh: "Day 2 · 三单 -s" }, ko: "그녀는 매주 보고서를 보낸다.", zh: "她每周发送报告。", en: "She sends reports weekly.", tip: { ko: "She -> sends, 복수 reports(-s).", zh: "易错点：She 为三单，send 必须变 sends。" } },
-          { tag: { ko: "Day 2 · 3인칭 -s", zh: "Day 2 · 三单 -s" }, ko: "그는 매일 책을 한 권 읽는다.", zh: "他每天读一本书。", en: "He reads a book every day.", tip: { ko: "He -> reads, 가산 단수 book 앞에 관사 a 필수.", zh: "易错点：He -> reads，单数可数名词 book 前加 a。" } },
-          { tag: { ko: "Day 2 · 3인칭 -s", zh: "Day 2 · 三单 -s" }, ko: "그녀는 따뜻한 차를 좋아한다.", zh: "她喜欢热茶。", en: "She likes hot tea.", tip: { ko: "She -> likes (-s 누락 주의).", zh: "易错点：She -> likes，不要漏掉 -s。" } },
-          { tag: { ko: "Day 2 · 3인칭 -s", zh: "Day 2 · 三单 -s" }, ko: "이 기계는 잘 작동한다.", zh: "这个机器运行很好。", en: "This machine works well.", tip: { ko: "단수 사물 주어 This machine도 3인칭 단수 -> works.", zh: "易错点：单数物作主语也是三单，work 必须变 works。" } },
-          { tag: { ko: "Day 2 · 3인칭 -s", zh: "Day 2 · 三单 -s" }, ko: "그는 매일 계획을 업데이트한다.", zh: "他每天更新计划。", en: "He updates plans daily.", tip: { ko: "He -> updates, SVO 어순 유지.", zh: "易错点：He -> updates。" } },
-          { tag: { ko: "Day 2 · 3인칭 -s", zh: "Day 2 · 三单 -s" }, ko: "그녀는 나에게 자주 전화한다.", zh: "她经常给我打电话。", en: "She calls me often.", tip: { ko: "She -> calls, 동사 뒤 목적격 대명사 me.", zh: "易错点：She -> calls，动词后用宾格 me。" } },
-          { tag: { ko: "Day 2 · 3인칭 -s", zh: "Day 2 · 三单 -s" }, ko: "우리 매니저는 계획을 검토한다.", zh: "我们经理审阅计划。", en: "Our manager reviews plans.", tip: { ko: "단수 명사 Our manager -> reviews.", zh: "易错点：单数名词 Our manager 作主语，review 变 reviews。" } },
-          { tag: { ko: "Day 2 · 3인칭 -es", zh: "Day 2 · 三单 -es" }, ko: "그는 문제를 빠르게 해결한다.", zh: "他很快解决问题。", en: "He fixes issues fast.", tip: { ko: "-x로 끝나는 동사 fix는 3인칭 단수에서 fixes(-es).", zh: "易错点：以 x 结尾的动词变三单要加 -es -> fixes。" } },
-          { tag: { ko: "Day 2 · 3인칭 -es", zh: "Day 2 · 三单 -es" }, ko: "그녀는 매일 뉴스를 본다.", zh: "她每天看新闻。", en: "She watches the news daily.", tip: { ko: "-ch로 끝나는 watch는 watches(-es).", zh: "易错点：以 ch 结尾的动词变三单加 -es -> watches。" } },
-          { tag: { ko: "Day 2 · 3인칭 -es", zh: "Day 2 · 三单 -es" }, ko: "그는 매일 걸어서 사무실에 간다.", zh: "他每天走路去办公室。", en: "He goes to the office on foot.", tip: { ko: "go -> goes(-es), 장소는 to + the office.", zh: "易错点：go 变三单加 -es -> goes。" } },
-          { tag: { ko: "Day 2 · 기본 평서", zh: "Day 2 · 基本肯定" }, ko: "그들은 매주 회의를 연다.", zh: "他们每周开会。", en: "They hold meetings weekly.", tip: { ko: "They + 동사원형 hold, 복수 meetings(-s).", zh: "易错点：They 后用原形 hold，切忌说 They are hold。" } }
-        ],
-        quizzes: [
-          { type: "choice", prompt: { ko: "'그녀는 매주 보고서를 보낸다'의 올바른 문장은?", zh: "“她每周发送报告”的正确表达是？" }, options: ["She sends reports weekly.", "She send reports weekly.", "She is sends reports weekly.", "She sending reports weekly."], answers: ["She sends reports weekly."], exp: { ko: "She는 3인칭 단수이므로 sends를 쓰며 be동사 is를 중복하지 않습니다.", zh: "She 是第三人称单数，send 必须加 -s -> sends，且不能多加 is。" } },
-          { type: "choice", prompt: { ko: "'그는 문제를 빠르게 해결한다'의 올바른 문장은?", zh: "“他很快解决问题”的正确表达是？" }, options: ["He fixes issues fast.", "He fix issues fast.", "He fixs issues fast.", "He is fix issues fast."], answers: ["He fixes issues fast."], exp: { ko: "-x로 끝나는 fix는 3인칭 단수에서 fixes가 됩니다.", zh: "fix 以 x 结尾，三单加 -es -> fixes。" } },
-          { type: "fix", prompt: { ko: "오류 수정: He check emails daily.", zh: "改错：He check emails daily.（请写出完整正确句子）" }, answers: ["He checks emails daily."], exp: { ko: "3인칭 단수 주어 He 뒤 동사에는 -s가 붙습니다.", zh: "第三人称单数 He 后动词必须加 -s。" } },
-          { type: "fix", prompt: { ko: "오류 수정: They are work here.", zh: "改错：They are work here.（请写出完整正确句子）" }, answers: ["They work here."], exp: { ko: "일반동사 work가 있으므로 be동사 are를 뺍니다.", zh: "已有实义动词 work 时不能多加 are。" } },
-          { type: "scramble", prompt: { ko: "이 기계는 잘 작동한다.", zh: "这个机器运行很好。" }, chips: ["This", "machine", "works", "well."], answers: ["This machine works well."], exp: { ko: "단수 주어 This machine -> works.", zh: "单数名词作主语，work 变 works。" } },
-          { type: "scramble", prompt: { ko: "그녀는 나에게 자주 전화한다.", zh: "她经常给我打电话。" }, chips: ["She", "calls", "me", "often."], answers: ["She calls me often."], exp: { ko: "She + calls + me + often.", zh: "She + calls + me + often." } }
-        ]
-      },
-      3: {
-        sub: { ko: "부정·의문(do/does)", zh: "否定与疑问(do/does)" },
-        title: {
-          ko: "Day 3. 일반동사 부정·의문 (don't / doesn't · Do / Does)",
-          zh: "Day 3. 一般动词否定与疑问（don't / doesn't · Do / Does）"
-        },
-        formulas: [
-          {
-            badge: { ko: "부정문", zh: "否定句" },
-            code: "S + don't / doesn't + V원형 + O",
-            note: {
-              ko: "일반동사는 aren't/isn't가 아닌 don't/doesn't로 부정합니다.",
-              zh: "中文直接加“不”，英文必须借助 don't/doesn't，后面动词还原为原形。"
-            }
-          },
-          {
-            badge: { ko: "의문문", zh: "疑问句" },
-            code: "Do / Does + S + V원형 + O?",
-            note: {
-              ko: "일반동사 질문은 문장 맨 앞에 Do/Does를 반드시 넣습니다.",
-              zh: "提问必须在句首加 Do/Does，切忌直译 You not like? 或 You like?"
-            }
-          },
-          {
-            badge: { ko: "원형 복귀 규칙", zh: "还原铁律" },
-            code: "He doesn't like (O) / likes (X)",
-            note: {
-              ko: "doesn't/Does가 3인칭 표시를 가져가므로 뒤의 본동사는 항상 원형입니다.",
-              zh: "doesn't 和 Does 已经带了三单标记，后面实义动词必须用原形。"
-            }
-          }
-        ],
-        items: [
-          { tag: { ko: "Day 3 · 부정(don't)", zh: "Day 3 · 否定(don't)" }, ko: "나는 차가운 커피를 좋아하지 않는다.", zh: "我不喜欢冷咖啡。", en: "I don't like cold coffee.", tip: { ko: "일반동사 부정: I + don't + 동사원형 like.", zh: "易错点：切忌直译 I not like，必须借助 don't。" } },
-          { tag: { ko: "Day 3 · 부정(don't)", zh: "Day 3 · 否定(don't)" }, ko: "우리는 주말에 일하지 않는다.", zh: "我们周末不工作。", en: "We don't work on weekends.", tip: { ko: "aren't work (X) -> don't work.", zh: "易错点：实义动词否定用 don't，不要用 aren't。" } },
-          { tag: { ko: "Day 3 · 부정(don't)", zh: "Day 3 · 否定(don't)" }, ko: "그들은 계획을 자주 바꾸지 않는다.", zh: "他们不经常改计划。", en: "They don't change plans often.", tip: { ko: "They + don't + 동사원형 change.", zh: "易错点：They + don't + 动词原形 change。" } },
-          { tag: { ko: "Day 3 · 부정(don't)", zh: "Day 3 · 否定(don't)" }, ko: "나는 답을 모른다.", zh: "我不知道答案。", en: "I don't know the answer.", tip: { ko: "know는 일반동사이므로 don't know.", zh: "易错点：know 是实义动词，否定用 I don't know。" } },
-          { tag: { ko: "Day 3 · 부정(doesn't)", zh: "Day 3 · 否定(doesn't)" }, ko: "그는 매운 음식을 먹지 않는다.", zh: "他不吃辣的食物。", en: "He doesn't eat spicy food.", tip: { ko: "He -> doesn't + 동사원형 eat.", zh: "易错点：He 为三单，否定用 doesn't，后接原形 eat。" } },
-          { tag: { ko: "Day 3 · 부정(doesn't)", zh: "Day 3 · 否定(doesn't)" }, ko: "그녀는 이 파일을 공유하지 않는다.", zh: "她不分享这个文件。", en: "She doesn't share this file.", tip: { ko: "doesn't 뒤 share는 원형 (shares 금지).", zh: "易错点：doesn't 后 share 必须用原形，不加 -s。" } },
-          { tag: { ko: "Day 3 · 부정(doesn't)", zh: "Day 3 · 否定(doesn't)" }, ko: "그는 매일 이메일을 보내지 않는다.", zh: "他不每天发邮件。", en: "He doesn't send emails daily.", tip: { ko: "doesn't + send 원형 유지.", zh: "易错点：doesn't + send(原形)，切忌说 doesn't sends。" } },
-          { tag: { ko: "Day 3 · 부정(doesn't)", zh: "Day 3 · 否定(doesn't)" }, ko: "이 가게는 일요일에 열지 않는다.", zh: "这个店周日不开门。", en: "This store doesn't open on Sundays.", tip: { ko: "단수 주어 store -> doesn't + open.", zh: "易错点：单数名词 store 否定用 doesn't + 原形 open。" } },
-          { tag: { ko: "Day 3 · 의문(Do)", zh: "Day 3 · 疑问(Do)" }, ko: "너는 영어를 좋아하니?", zh: "你喜欢英语吗？", en: "Do you like English?", tip: { ko: "Are you like (X) -> Do you like.", zh: "易错点：提问句首必加 Do，切忌说 You like English?" } },
-          { tag: { ko: "Day 3 · 의문(Do)", zh: "Day 3 · 疑问(Do)" }, ko: "너는 매일 일정을 확인하니?", zh: "你每天检查日程吗？", en: "Do you check schedules daily?", tip: { ko: "Do + you + 동사원형 check.", zh: "易错点：Do + you + 动词原形 check。" } },
-          { tag: { ko: "Day 3 · 의문(Do)", zh: "Day 3 · 疑问(Do)" }, ko: "그들은 베이징에 사니?", zh: "他们住在北京吗？", en: "Do they live in Beijing?", tip: { ko: "일반동사 live 의문문 -> Do they live.", zh: "易错点：They 提问用 Do，不用 Are。" } },
-          { tag: { ko: "Day 3 · 의문(Do)", zh: "Day 3 · 疑问(Do)" }, ko: "우리는 물이 더 필요하니?", zh: "我们需要更多的水吗？", en: "Do we need more water?", tip: { ko: "Do + we + need, 불가산 water.", zh: "易错点：Do + we + 原形 need，water 不可数。" } },
-          { tag: { ko: "Day 3 · 의문(Does)", zh: "Day 3 · 疑问(Does)" }, ko: "그는 여기서 일하니?", zh: "他在这里工作吗？", en: "Does he work here?", tip: { ko: "Does가 앞에 왔으므로 work는 원형.", zh: "易错点：He 提问句首用 Does，后面 work 还原为原形。" } },
-          { tag: { ko: "Day 3 · 의문(Does)", zh: "Day 3 · 疑问(Does)" }, ko: "그녀는 매주 새 책을 사니?", zh: "她每周买新书吗？", en: "Does she buy new books weekly?", tip: { ko: "Does + she + 원형 buy + 복수 books.", zh: "易错点：Does + she + 原形 buy。" } },
-          { tag: { ko: "Day 3 · 의문(Does)", zh: "Day 3 · 疑问(Does)" }, ko: "그는 문제를 빠르게 해결하니?", zh: "他很快解决问题吗？", en: "Does he fix issues fast?", tip: { ko: "Does + he + fix 원형 (fixes 금지).", zh: "易错点：Does 提前，后面 fix 还原为原形，不要用 fixes。" } },
-          { tag: { ko: "Day 3 · 의문(Does)", zh: "Day 3 · 疑问(Does)" }, ko: "이 시스템은 빠르게 돌아가니?", zh: "这个系统运行快吗？", en: "Does this system run fast?", tip: { ko: "단수 system -> Does + this system + run.", zh: "易错点：单数名词 system 提问用 Does，后接原形 run。" } }
-        ],
-        quizzes: [
-          { type: "choice", prompt: { ko: "'그는 매일 이메일을 보내지 않는다'의 올바른 문장은?", zh: "“他不每天发邮件”的正确表达是？" }, options: ["He doesn't send emails daily.", "He doesn't sends emails daily.", "He not send emails daily.", "He don't send emails daily."], answers: ["He doesn't send emails daily."], exp: { ko: "3인칭 단수 부정 doesn't 뒤에는 반드시 동사원형 send가 옵니다.", zh: "三单否定用 doesn't，后面的动词必须还原为原形 send。" } },
-          { type: "choice", prompt: { ko: "'너는 영어를 좋아하니?'의 올바른 문장은?", zh: "“你喜欢英语吗？”的正确表达是？" }, options: ["Do you like English?", "You like English?", "Are you like English?", "Does you like English?"], answers: ["Do you like English?"], exp: { ko: "일반동사 질문은 문장 앞에 Do를 씁니다.", zh: "实义动词疑问句必须在句首加 Do。" } },
-          { type: "fix", prompt: { ko: "오류 수정: She doesn't likes hot tea.", zh: "改错：She doesn't likes hot tea.（请写出完整正确句子）" }, answers: ["She doesn't like hot tea."], exp: { ko: "doesn't 뒤 동사는 원형 like입니다.", zh: "doesn't 后动词必须用原形 like，去掉 -s。" } },
-          { type: "fix", prompt: { ko: "오류 수정: Does he fixes issues fast?", zh: "改错：Does he fixes issues fast?（请写出完整正确疑问句）" }, answers: ["Does he fix issues fast?"], exp: { ko: "Does 뒤에 동사원형 fix를 써야 합니다.", zh: "Does 已包含三单标记，fix 必须还原为原形。" } },
-          { type: "scramble", prompt: { ko: "그들은 계획을 자주 바꾸지 않는다.", zh: "他们不经常改计划。" }, chips: ["They", "don't", "change", "plans", "often."], answers: ["They don't change plans often."], exp: { ko: "They + don't + change + plans + often.", zh: "They + don't + change + plans + often." } },
-          { type: "scramble", prompt: { ko: "그는 여기서 일하니?", zh: "他在这里工作吗？" }, chips: ["Does", "he", "work", "here?"], answers: ["Does he work here?"], exp: { ko: "Does + he + work + here?", zh: "Does + he + work + here?" } }
-        ]
-      },
-      4: {
-        sub: { ko: "명령·제안·부가의문", zh: "祈使·建议·反义疑问" },
-        title: {
-          ko: "Day 4. 명령문 · 제안문(Let's) · 부가의문문 기초",
-          zh: "Day 4. 祈使句 · 建议句(Let's) · 反义疑问句"
-        },
-        formulas: [
-          {
-            badge: { ko: "명령문", zh: "祈使句" },
-            code: "Please + V원형 / Don't + V원형",
-            note: {
-              ko: "주어 없이 동사원형으로 즉시 지시하며, 부정은 Don't로 시작합니다.",
-              zh: "省略主语，直接用动词原形开头；否定祈使用 Don't + V原形。"
-            }
-          },
-          {
-            badge: { ko: "제안문", zh: "建议句" },
-            code: "Let's + V원형 / Let's not + V원형",
-            note: {
-              ko: "우리 함께 ~합시다 / ~하지 맙시다 (동사원형 연결).",
-              zh: "表示“我们一起……吧”或“我们别……吧”，后接动词原形。"
-            }
-          },
-          {
-            badge: { ko: "부가의문문", zh: "反义疑问句" },
-            code: "긍정, 부정+대명사? / 부정, 긍정+대명사?",
-            note: {
-              ko: "be동사는 be로, 일반동사는 do/does로 받아 되묻습니다.",
-              zh: "be 动词用 be 回应(isn't it)，实义动词用 do/does 回应(don't you / doesn't she)。"
-            }
-          }
-        ],
-        items: [
-          { tag: { ko: "Day 4 · 명령문", zh: "Day 4 · 祈使句" }, ko: "지금 이메일을 확인해 주세요.", zh: "请现在检查邮件。", en: "Please check the emails now.", tip: { ko: "Please + 동사원형 check로 시작.", zh: "易错点：祈使句直接用动词原形 check 开头。" } },
-          { tag: { ko: "Day 4 · 명령문", zh: "Day 4 · 祈使句" }, ko: "문을 닫아 주세요.", zh: "请关上门。", en: "Please close the door.", tip: { ko: "close + 특정 대상 the door.", zh: "易错点：close + the door，特指眼前那扇门。" } },
-          { tag: { ko: "Day 4 · 명령문", zh: "Day 4 · 祈使句" }, ko: "잠시만 기다려 주세요.", zh: "请稍等一会儿。", en: "Please wait a minute.", tip: { ko: "wait는 동사원형, minute 앞에 관사 a.", zh: "易错点：wait 是动词原形，minute 前加 a。" } },
-          { tag: { ko: "Day 4 · 부정 명령", zh: "Day 4 · 否定祈使" }, ko: "선적을 지연시키지 마세요.", zh: "不要延迟发货。", en: "Don't delay the shipment.", tip: { ko: "부정 명령문은 반드시 Don't + 동사원형.", zh: "易错点：否定祈使用 Don't + 原形，切忌说 Not delay。" } },
-          { tag: { ko: "Day 4 · 부정 명령", zh: "Day 4 · 否定祈使" }, ko: "열쇠를 잊지 마세요.", zh: "别忘记你的钥匙。", en: "Don't forget your keys.", tip: { ko: "Don't + 동사원형 forget.", zh: "易错点：Don't + 动词原形 forget。" } },
-          { tag: { ko: "Day 4 · 부정 명령", zh: "Day 4 · 否定祈使" }, ko: "여기서 뛰지 마세요.", zh: "不要在这里跑。", en: "Don't run here.", tip: { ko: "Don't + run.", zh: "易错点：Don't + run。" } },
-          { tag: { ko: "Day 4 · 제안문", zh: "Day 4 · 建议句" }, ko: "먼저 점심을 먹읍시다.", zh: "我们先吃午饭吧。", en: "Let's have lunch first.", tip: { ko: "Let's + 동사원형 have, 식사명 앞 관사 없음.", zh: "易错点：Let's 后必须接动词原形 have，lunch 前不加 a。" } },
-          { tag: { ko: "Day 4 · 제안문", zh: "Day 4 · 建议句" }, ko: "함께 계획을 확인합시다.", zh: "我们一起检查计划吧。", en: "Let's check the plan together.", tip: { ko: "Let's + check.", zh: "易错点：Let's + 动词原形 check。" } },
-          { tag: { ko: "Day 4 · 제안문", zh: "Day 4 · 建议句" }, ko: "회의를 시작합시다.", zh: "我们开始会议吧。", en: "Let's start the meeting.", tip: { ko: "Let's + start.", zh: "易错点：Let's + start。" } },
-          { tag: { ko: "Day 4 · 부정 제안", zh: "Day 4 · 否定建议" }, ko: "오늘은 가격을 바꾸지 맙시다.", zh: "我们今天别改价格吧。", en: "Let's not change the price today.", tip: { ko: "부정 제안문은 Let's not + 동사원형.", zh: "易错点：否定建议固定用 Let's not + 动词原形。" } },
-          { tag: { ko: "Day 4 · 부정 제안", zh: "Day 4 · 否定建议" }, ko: "지금은 가지 맙시다.", zh: "我们现在别走吧。", en: "Let's not go now.", tip: { ko: "Let's not + go.", zh: "易错点：Let's not + go。" } },
-          { tag: { ko: "Day 4 · 부가의문(be)", zh: "Day 4 · 反义疑问(be)" }, ko: "오늘 따뜻하지, 그렇지?", zh: "今天很暖和，对吧？", en: "It is warm today, isn't it?", tip: { ko: "앞이 긍정(is)이면 뒤는 부정(isn't it?).", zh: "易错点：前肯(is)后否(isn't it)，不要一律用 right?。" } },
-          { tag: { ko: "Day 4 · 부가의문(be)", zh: "Day 4 · 反义疑问(be)" }, ko: "이거 쉽지, 그렇지?", zh: "这很简单，对吧？", en: "This is easy, isn't it?", tip: { ko: "부가의문문에서 This는 대명사 it으로 받습니다.", zh: "易错点：This 在反义疑问部分用 it 代替 -> isn't it?" } },
-          { tag: { ko: "Day 4 · 부가의문(do)", zh: "Day 4 · 反义疑问(do)" }, ko: "너 여기 좋아하지, 그렇지?", zh: "你喜欢这里，对吧？", en: "You like it here, don't you?", tip: { ko: "일반동사 like 뒤에는 isn't가 아니라 don't you?.", zh: "易错点：前句是实义动词 like，后面用 don't you?" } },
-          { tag: { ko: "Day 4 · 부가의문(does)", zh: "Day 4 · 反义疑问(does)" }, ko: "그녀는 매일 달리지, 그렇지?", zh: "她每天跑步，对吧？", en: "She runs every day, doesn't she?", tip: { ko: "3인칭 단수 일반동사 runs -> doesn't she?.", zh: "易错点：三单实义动词 runs，后面用 doesn't she?" } },
-          { tag: { ko: "Day 4 · 부가의문(부정)", zh: "Day 4 · 反义疑问(否)" }, ko: "너 지금 안 바쁘지, 그렇지?", zh: "你现在不忙，对吧？", en: "You aren't busy now, are you?", tip: { ko: "앞이 부정(aren't)이면 뒤는 긍정(are you?).", zh: "易错点：前否(aren't)后肯(are you)。" } }
-        ],
-        quizzes: [
-          { type: "choice", prompt: { ko: "빈칸 완성: She runs every day, ______ ______?", zh: "填空：She runs every day, ______ ______?" }, options: ["doesn't she", "isn't she", "don't she", "does she"], answers: ["doesn't she"], exp: { ko: "일반동사 3인칭 단수 긍정(runs) 뒤에는 doesn't she가 옵니다.", zh: "前句为三单实义动词肯定句(runs)，后面用 doesn't she。" } },
-          { type: "choice", prompt: { ko: "빈칸 완성: It is warm today, ______ ______?", zh: "填空：It is warm today, ______ ______?" }, options: ["isn't it", "doesn't it", "is it", "aren't it"], answers: ["isn't it"], exp: { ko: "be동사 긍정(is) 뒤에는 isn't it이 옵니다.", zh: "前句是 be 动词肯定句(is)，后面用 isn't it。" } },
-          { type: "fix", prompt: { ko: "오류 수정: Not delay the shipment.", zh: "改错：Not delay the shipment.（请改为正确否定祈使句）" }, answers: ["Don't delay the shipment.", "Do not delay the shipment."], exp: { ko: "부정 명령문은 Don't + 동사원형입니다.", zh: "否定祈使句必须用 Don't + 动词原形。" } },
-          { type: "fix", prompt: { ko: "오류 수정: You like it here, isn't you?", zh: "改错：You like it here, isn't you?（请写出完整正确句子）" }, answers: ["You like it here, don't you?"], exp: { ko: "일반동사 like는 don't로 받습니다.", zh: "like 是实义动词，反义疑问用 don't you?。" } },
-          { type: "scramble", prompt: { ko: "오늘은 가격을 바꾸지 맙시다.", zh: "我们今天别改价格吧。" }, chips: ["Let's", "not", "change", "the", "price", "today."], answers: ["Let's not change the price today."], exp: { ko: "부정 제안문: Let's not + 동사원형.", zh: "否定建议句：Let's not + 动词原形。" } },
-          { type: "scramble", prompt: { ko: "지금 이메일을 확인해 주세요.", zh: "请现在检查邮件。" }, chips: ["Please", "check", "the", "emails", "now."], answers: ["Please check the emails now."], exp: { ko: "Please + check + the emails + now.", zh: "Please + check + the emails + now." } }
-        ]
-      },
-      5: {
-        sub: { ko: "종합·가산/불가산", zh: "综合与不可数基础" },
-        title: {
-          ko: "Day 5. Tier 1 전체 누적 조합 & 가산/불가산 명사 기초",
-          zh: "Day 5. Tier 1 综合组合 & 可数(a/an/-s) vs 不可数名词"
-        },
-        formulas: [
-          {
-            badge: { ko: "가산 단수/복수", zh: "可数单复数" },
-            code: "a/an + 단수 명사  |  복수 명사 + -s/-es",
-            note: {
-              ko: "영어에서 셀 수 있는 단수 명사는 혼자 쓰지 않고 관사 a/an이나 복수 -s를 붙입니다.",
-              zh: "英文单数可数名词不能“裸奔”，要么加 a/an，要么变复数加 -s。"
-            }
-          },
-          {
-            badge: { ko: "핵심 불가산 명사", zh: "核心不可数" },
-            code: "information / advice / equipment / feedback",
-            note: {
-              ko: "불가산 명사는 a/an과 -s를 절대 붙이지 않으며 단수 취급(is/works)합니다.",
-              zh: "不可数名词绝不加 a/an，绝不加 -s，作主语一律配单数 is。"
-            }
-          },
-          {
-            badge: { ko: "Tier 1 연결 조합", zh: "Tier 1 连句组合" },
-            code: "상태(be) + 명령 / 제안(Let's) / 부정",
-            note: {
-              ko: "Day 1~4에서 익힌 최소 골격을 두 문장으로 자연스럽게 연결합니다.",
-              zh: "把前四天的骨架串联起来，实现无卡顿口语输出。"
-            }
-          }
-        ],
-        items: [
-          { tag: { ko: "Day 5 · 불가산", zh: "Day 5 · 不可数" }, ko: "이 정보는 유용하다.", zh: "这个信息很有用。", en: "This information is useful.", tip: { ko: "information은 불가산 단수 (-s, are 금지).", zh: "易错点：information 不可数，绝不能加 -s 或配 are。" } },
-          { tag: { ko: "Day 5 · 불가산", zh: "Day 5 · 不可数" }, ko: "나는 조언이 좀 필요하다.", zh: "我需要一些建议。", en: "I need some advice.", tip: { ko: "advice는 불가산 (an advice, advices 금지).", zh: "易错点：advice 不可数，绝不能说 an advice 或 advices。" } },
-          { tag: { ko: "Day 5 · 불가산", zh: "Day 5 · 不可数" }, ko: "장비가 오늘 안전하다.", zh: "设备今天很安全。", en: "The equipment is safe today.", tip: { ko: "equipment는 불가산 단수 -> is safe.", zh: "易错点：equipment 不可数，不加 -s，配单数 is。" } },
-          { tag: { ko: "Day 5 · 불가산", zh: "Day 5 · 不可数" }, ko: "피드백 감사합니다.", zh: "谢谢你的反馈。", en: "Thank you for your feedback.", tip: { ko: "feedback은 불가산 (feedbacks 금지).", zh: "易错点：feedback 不可数，绝不能说 feedbacks。" } },
-          { tag: { ko: "Day 5 · 불가산", zh: "Day 5 · 不可数" }, ko: "데이터가 지금 명확하다.", zh: "数据现在很清晰。", en: "The data is clear now.", tip: { ko: "실무/일상에서 data는 단수 취급 -> is clear.", zh: "易错点：日常英语中 data 常作不可数单数，配 is。" } },
-          { tag: { ko: "Day 5 · 가산(a/an)", zh: "Day 5 · 可数(a/an)" }, ko: "질문이 하나 있습니다.", zh: "我有一个问题。", en: "I have a question.", tip: { ko: "단수 가산 명사 question 앞에 관사 a 필수.", zh: "易错点：单数可数名词 question 前必加 a，不能裸奔。" } },
-          { tag: { ko: "Day 5 · 가산(a/an)", zh: "Day 5 · 可数(a/an)" }, ko: "그녀는 매일 사과를 하나 먹는다.", zh: "她每天吃一个苹果。", en: "She eats an apple every day.", tip: { ko: "모음 소리 앞에는 an apple, She 뒤에는 eats.", zh: "易错点：apple 元音音素开头用 an，She 后 eat 加 -s。" } },
-          { tag: { ko: "Day 5 · 가산(a/an)", zh: "Day 5 · 可数(a/an)" }, ko: "좋은 생각입니다.", zh: "这是一个好主意。", en: "This is a good idea.", tip: { ko: "단수 가산 명사구 good idea 앞에 a.", zh: "易错点：good idea 单数可数，前面必加 a。" } },
-          { tag: { ko: "Day 5 · 가산 복수", zh: "Day 5 · 可数复数" }, ko: "그는 매일 소포 세 개를 확인한다.", zh: "他每天检查三个包裹。", en: "He checks three packages daily.", tip: { ko: "수량이 2 이상이면 명사 복수(-s) 필수.", zh: "易错点：数量大于 1 时，package 必须加 -s。" } },
-          { tag: { ko: "Day 5 · 종합 조합", zh: "Day 5 · 综合组合" }, ko: "일정이 빠듯하다. 지금 계획을 확인하세요.", zh: "日程很紧。请现在检查计划。", en: "Schedules are tight. Check plans now.", tip: { ko: "be동사 상태 + 명령문 조합.", zh: "易错点：形容词 tight 前加 are，后接祈使句 Check。" } },
-          { tag: { ko: "Day 5 · 종합 조합", zh: "Day 5 · 综合组合" }, ko: "보고서가 준비되지 않았다. 오늘 이메일을 보내지 마세요.", zh: "报告没准备好。今天别发邮件。", en: "Reports aren't ready. Don't send emails today.", tip: { ko: "be 부정 + 부정 명령문 조합.", zh: "易错点：be 否定 aren't + 否定祈使 Don't send。" } },
-          { tag: { ko: "Day 5 · 종합 조합", zh: "Day 5 · 综合组合" }, ko: "먼저 피드백을 검토합시다. 명확합니다.", zh: "我们先审阅反馈吧。它很清晰。", en: "Let's review the feedback first. It is clear.", tip: { ko: "feedback 불가산 단수이므로 뒤 문장은 It is clear.", zh: "易错点：feedback 不可数，后句用 It is clear。" } },
-          { tag: { ko: "Day 5 · 종합 의문", zh: "Day 5 · 综合疑问" }, ko: "그녀는 새 장비가 필요하니?", zh: "她需要新设备吗？", en: "Does she need new equipment?", tip: { ko: "Does + 원형 need, 불가산 equipment(a/-s 금지).", zh: "易错点：Does + 原形 need，equipment 不加 a 也不加 -s。" } },
-          { tag: { ko: "Day 5 · 종합 부가", zh: "Day 5 · 综合反义" }, ko: "장비가 잘 작동하지, 그렇지?", zh: "设备运行得很好，对吧？", en: "The equipment works well, doesn't it?", tip: { ko: "불가산 단수 + 일반동사 works -> doesn't it?.", zh: "易错点：不可数单数配 works，反义疑问用 doesn't it?" } }
-        ],
-        quizzes: [
-          { type: "choice", prompt: { ko: "'나는 조언이 좀 필요하다'의 올바른 문장은?", zh: "“我需要一些建议”的正确表达是？" }, options: ["I need some advice.", "I need some advices.", "I need an advice.", "I am need some advice."], answers: ["I need some advice."], exp: { ko: "advice는 불가산 명사이므로 a나 -s를 붙이지 않습니다.", zh: "advice 是不可数名词，不能加 a/an，也不能加 -s。" } },
-          { type: "choice", prompt: { ko: "'이 정보는 유용하다'의 올바른 문장은?", zh: "“这个信息很有用”的正确表达是？" }, options: ["This information is useful.", "This informations are useful.", "These information are useful.", "This information useful."], answers: ["This information is useful."], exp: { ko: "information은 불가산 단수 취급하여 is를 씁니다.", zh: "information 不可数，视为单数配 is。" } },
-          { type: "fix", prompt: { ko: "오류 수정: Thank you for your feedbacks.", zh: "改错：Thank you for your feedbacks.（请写出完整正确句子）" }, answers: ["Thank you for your feedback."], exp: { ko: "feedback은 불가산 명사이므로 -s를 뺍니다.", zh: "feedback 是不可数名词，不能加 -s。" } },
-          { type: "fix", prompt: { ko: "오류 수정: She eats apple every day.", zh: "改错：She eats apple every day.（请写出完整正确句子）" }, answers: ["She eats an apple every day."], exp: { ko: "단수 가산 명사 apple 앞에 an을 붙여야 합니다.", zh: "单数可数名词 apple 不能裸奔，元音开头前加 an。" } },
-          { type: "scramble", prompt: { ko: "그녀는 새 장비가 필요하니?", zh: "她需要新设备吗？" }, chips: ["Does", "she", "need", "new", "equipment?"], answers: ["Does she need new equipment?"], exp: { ko: "Does + she + need + new equipment?", zh: "Does + she + need + new equipment?" } },
-          { type: "scramble", prompt: { ko: "장비가 잘 작동하지, 그렇지?", zh: "设备运行得很好，对吧？" }, chips: ["The", "equipment", "works", "well,", "doesn't", "it?"], answers: ["The equipment works well, doesn't it?"], exp: { ko: "The equipment works well, doesn't it?", zh: "不可数单数主语配 works，反义疑问用 doesn't it?" } }
-        ]
-      }
-    };
-
-    // =========================================================================
-    // 3. BILINGUAL UNSEEN POOL (AUTO OCHRE HINTS)
-    // =========================================================================
-    const UNSEEN_POOL = {
-      1: [
-        { ko: "송장이 준비되었다.", zh: "发票已经准备好了。", en: "The invoice is ready.", hints: { ko: ["invoice 송장"], zh: ["invoice 发票"] }, tip: { ko: "단수 명사 invoice는 is와 결합합니다.", zh: "易错点：invoice 为单数名词，必须配 is。" } },
-        { ko: "계약서가 지금 명확하다.", zh: "合同现在很清晰。", en: "The contract is clear now.", hints: { ko: ["contract 계약서"], zh: ["contract 合同"] }, tip: { ko: "형용사 clear 앞에 be동사 is 필수.", zh: "易错点：形容词 clear 前必须加 is。" } },
-        { ko: "오늘 예산은 빠듯하지 않다.", zh: "今天的预算不紧。", en: "The budget isn't tight today.", hints: { ko: ["budget 예산", "tight 빠듯한"], zh: ["budget 预算", "tight 紧的"] }, tip: { ko: "형용사 tight의 부정은 isn't.", zh: "易错点：形容词 tight 的否定用 isn't。" } },
-        { ko: "창고가 오늘 조용하니?", zh: "仓库今天很安静吗？", en: "Is the warehouse quiet today?", hints: { ko: ["warehouse 창고"], zh: ["warehouse 仓库"] }, tip: { ko: "단수 주어 질문은 Is로 시작.", zh: "易错点：单数主语提问把 Is 提前。" } },
-        { ko: "이 부품들은 무겁지 않다.", zh: "这些零件不重。", en: "These parts aren't heavy.", hints: { ko: ["parts 부품"], zh: ["parts 零件"] }, tip: { ko: "복수 parts의 부정은 aren't.", zh: "易错点：复数 parts 否定用 aren't。" } }
-      ],
-      2: [
-        { ko: "그는 매일 송장을 승인한다.", zh: "他每天批准发票。", en: "He approves invoices daily.", hints: { ko: ["approve 승인하다", "invoice 송장"], zh: ["approve 批准", "invoice 发票"] }, tip: { ko: "He -> approves (-s 필수).", zh: "易错点：He 为三单，approve 必须加 -s -> approves。" } },
-        { ko: "그녀는 매주 샘플을 검수한다.", zh: "她每周检验样品。", en: "She inspects samples weekly.", hints: { ko: ["inspect 검수하다", "sample 샘플"], zh: ["inspect 检验", "sample 样品"] }, tip: { ko: "She -> inspects.", zh: "易错点：She 为三单，inspect 变 inspects。" } },
-        { ko: "그들은 재고를 추적한다.", zh: "他们跟踪库存。", en: "They track inventory.", hints: { ko: ["track 추적하다", "inventory 재고(불가산)"], zh: ["track 跟踪", "inventory 库存(不可数)"] }, tip: { ko: "They -> track 원형, inventory 불가산.", zh: "易错点：They 后用原形 track，inventory 不可数。" } },
-        { ko: "그녀는 매일 예산을 업데이트한다.", zh: "她每天更新预算。", en: "She updates the budget daily.", hints: { ko: ["budget 예산"], zh: ["budget 预算"] }, tip: { ko: "She -> updates.", zh: "易错点：She 为三单 -> updates。" } },
-        { ko: "그는 매주 계약서를 검토한다.", zh: "他每周审阅合同。", en: "He reviews contracts weekly.", hints: { ko: ["contract 계약서"], zh: ["contract 合同"] }, tip: { ko: "He -> reviews.", zh: "易错点：He 为三单 -> reviews。" } }
-      ],
-      3: [
-        { ko: "그는 이 예산을 승인하지 않는다.", zh: "他不批准这个预算。", en: "He doesn't approve this budget.", hints: { ko: ["approve 승인하다", "budget 예산"], zh: ["approve 批准", "budget 预算"] }, tip: { ko: "doesn't 뒤에는 동사원형 approve.", zh: "易错点：doesn't 后用动词原形 approve。" } },
-        { ko: "너는 매주 재고를 추적하니?", zh: "你每周跟踪库存吗？", en: "Do you track inventory weekly?", hints: { ko: ["track 추적하다", "inventory 재고"], zh: ["track 跟踪", "inventory 库存"] }, tip: { ko: "일반동사 의문문은 Do로 시작.", zh: "易错点：实义动词提问句首必加 Do。" } },
-        { ko: "그녀는 오늘 부품을 검수하지 않니?", zh: "她今天不检验零件吗？", en: "Doesn't she inspect parts today?", hints: { ko: ["inspect 검수하다", "parts 부품"], zh: ["inspect 检验", "parts 零件"] }, tip: { ko: "Doesn't 뒤에는 동사원형 inspect.", zh: "易错点：Does/Doesn't 后动词还原为原形 inspect。" } },
-        { ko: "그들은 이 계약서에 서명하지 않는다.", zh: "他们不签署这份合同。", en: "They don't sign this contract.", hints: { ko: ["sign 서명하다", "contract 계약서"], zh: ["sign 签署", "contract 合同"] }, tip: { ko: "They + don't + 원형 sign.", zh: "易错点：They + don't + 原形 sign。" } },
-        { ko: "그는 일정을 자주 수정하니?", zh: "他经常修改日程吗？", en: "Does he revise the schedule often?", hints: { ko: ["revise 수정하다", "schedule 일정"], zh: ["revise 修改", "schedule 日程"] }, tip: { ko: "Does + he + 원형 revise.", zh: "易错点：Does + he + 原形 revise。" } }
-      ],
-      4: [
-        { ko: "지금 이 송장을 승인해 주세요.", zh: "请现在批准这份发票。", en: "Please approve this invoice now.", hints: { ko: ["approve 승인하다", "invoice 송장"], zh: ["approve 批准", "invoice 发票"] }, tip: { ko: "명령문: Please + 동사원형 approve.", zh: "易错点：祈使句直接用动词原形 approve 开头。" } },
-        { ko: "재고 확인하는 것을 잊지 마세요.", zh: "不要忘记检查库存。", en: "Don't forget to check inventory.", hints: { ko: ["inventory 재고"], zh: ["inventory 库存"] }, tip: { ko: "부정 명령문: Don't + forget.", zh: "易错点：否定祈使用 Don't + forget。" } },
-        { ko: "먼저 계약서를 검토합시다.", zh: "我们先审阅合同吧。", en: "Let's review the contract first.", hints: { ko: ["contract 계약서"], zh: ["contract 合同"] }, tip: { ko: "Let's + 동사원형 review.", zh: "易错点：Let's 后接动词原形 review。" } },
-        { ko: "예산을 수정하지 맙시다.", zh: "我们别修改预算吧。", en: "Let's not revise the budget.", hints: { ko: ["revise 수정하다", "budget 예산"], zh: ["revise 修改", "budget 预算"] }, tip: { ko: "부정 제안문: Let's not + 원형.", zh: "易错点：否定建议固定用 Let's not + 原形。" } },
-        { ko: "그는 매일 부품을 검수하지, 그렇지?", zh: "他每天检验零件，对吧？", en: "He inspects parts daily, doesn't he?", hints: { ko: ["inspect 검수하다", "parts 부품"], zh: ["inspect 检验", "parts 零件"] }, tip: { ko: "3인칭 단수 일반동사 뒤에는 doesn't he?.", zh: "易错点：三单实义动词肯定句后用 doesn't he?" } }
-      ],
-      5: [
-        { ko: "이 재고 정보는 정확하다.", zh: "这份库存信息很准确。", en: "This inventory information is accurate.", hints: { ko: ["inventory 재고", "accurate 정확한"], zh: ["inventory 库存", "accurate 准确的"] }, tip: { ko: "information은 불가산 단수 -> is.", zh: "易错点：information 不可数，配单数 is。" } },
-        { ko: "명확한 조언이 좀 필요하다.", zh: "我需要一些清晰的建议。", en: "I need some clear advice.", hints: { ko: ["advice 조언(불가산)"], zh: ["advice 建议(不可数)"] }, tip: { ko: "advice는 불가산 (a/-s 금지).", zh: "易错点：advice 绝不能加 a 或 -s。" } },
-        { ko: "계약서를 확인하세요. 예산이 빠듯합니다.", zh: "请检查合同。预算很紧。", en: "Check the contract. The budget is tight.", hints: { ko: ["contract 계약서", "budget 예산"], zh: ["contract 合同", "budget 预算"] }, tip: { ko: "명령문 + be동사 상태 문장 조합.", zh: "易错点：祈使句 + be 动词状态句组合。" } },
-        { ko: "그녀는 새 피드백을 좋아하지, 그렇지?", zh: "她喜欢新的反馈，对吧？", en: "She likes the new feedback, doesn't she?", hints: { ko: ["feedback 피드백(불가산)"], zh: ["feedback 反馈(不可数)"] }, tip: { ko: "feedback 불가산, likes 뒤 doesn't she?.", zh: "易错点：feedback 不可数，likes 后反义疑问用 doesn't she?" } },
-        { ko: "송장 발송을 지연시키지 맙시다.", zh: "我们别延迟发送发票吧。", en: "Let's not delay the invoice.", hints: { ko: ["invoice 송장"], zh: ["invoice 发票"] }, tip: { ko: "Let's not + 동사원형 delay.", zh: "易错点：Let's not + 动词原形 delay。" } }
-      ]
-    };
-
-    // =========================================================================
-    // 4. STATE & LOCAL STORAGE
-    // =========================================================================
-    const defaultState = () => ({
-      lang: "ko",        // ko | zh
-      activeDay: 1,
-      viewMode: "day",   // day | weak
-      drillMode: "daily",// daily | weekly | mix | unseen
-      speedSec: 10,      // 10 | 5 | 1.2 | 0
-      typingMode: false,
-      blindMode: false,
-      weakBlind: false,
-      relayOpen: false,
-      muted: false,
-      combo: 0,
-      trophies: {},      // { 1: { r1: bool, r2: bool } }
-      weaknesses: [],
-      quizInputs: {},
-      quizResults: {},
-      scramblePicked: {}
-    });
-
-    let state = loadState();
-    let currentDeck = [];
-    let cardIdx = 0;
-    let roundTotal = 0;
-    let roundCorrect = 0;
-    let timerId = null;
-    let remainingSec = 10;
+    let lang = localStorage.getItem(LANG_KEY) === "zh" ? "zh" : "ko";
+    let availability = {};
     let resetArmed = false;
-
-    function loadState() {
-      try {
-        const raw = localStorage.getItem(STORAGE_KEY);
-        if (!raw) return defaultState();
-        const merged = { ...defaultState(), ...JSON.parse(raw) };
-        if (!DAYS.includes(merged.activeDay)) merged.activeDay = 1;
-        if (merged.lang !== "ko" && merged.lang !== "zh") merged.lang = "ko";
-        return merged;
-      } catch {
-        return defaultState();
-      }
-    }
-
-    function saveState() {
-      try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch {}
-    }
-
-    function T() { return UI[state.lang]; }
-
-    // =========================================================================
-    // 5. UTILITIES: TOAST, NORMALIZER, AUDIO/TTS (IPAD SAFE)
-    // =========================================================================
     let toastTimer = null;
+
+    function t(key) { return UI[lang][key]; }
+
     function showToast(msg) {
       const el = document.getElementById("toast");
       el.textContent = msg;
       el.classList.add("show");
       clearTimeout(toastTimer);
-      toastTimer = setTimeout(() => el.classList.remove("show"), 2300);
+      toastTimer = setTimeout(() => el.classList.remove("show"), 2400);
     }
 
-    function normalize(s) {
-      return String(s || "")
-        .toLowerCase()
-        .replace(/[’‘]/g, "'")
-        .replace(/[.,!?"“”]/g, "")
-        .replace(/\bdo not\b/g, "don't")
-        .replace(/\bdoes not\b/g, "doesn't")
-        .replace(/\bis not\b/g, "isn't")
-        .replace(/\bare not\b/g, "aren't")
-        .replace(/\blet us\b/g, "let's")
-        .replace(/\s+/g, " ")
-        .trim();
+    function setLang(next) {
+      lang = next === "zh" ? "zh" : "ko";
+      try { localStorage.setItem(LANG_KEY, lang); } catch {}
+      document.documentElement.lang = lang === "zh" ? "zh-CN" : "ko";
+      render();
     }
 
-    function shuffleArr(arr) {
-      const a = arr.slice();
-      for (let i = a.length - 1; i > 0; i--) {
-        const j = Math.floor(Math.random() * (i + 1));
-        [a[i], a[j]] = [a[j], a[i]];
+    function readWeekData(storageKey) {
+      try {
+        const raw = localStorage.getItem(storageKey);
+        if (!raw) return null;
+        return JSON.parse(raw);
+      } catch {
+        return null;
       }
-      return a;
     }
 
-    function escAttr(str) {
-      return String(str).replace(/\\/g, "\\\\").replace(/'/g, "\\'").replace(/"/g, "&quot;");
-    }
-
-    let audioUnlocked = false;
-    const Sound = {
-      ctx: null,
-      unlock() {
-        if (audioUnlocked) return;
-        audioUnlocked = true;
-        const AC = window.AudioContext || window.webkitAudioContext;
-        if (AC) {
-          if (!this.ctx) this.ctx = new AC();
-          if (this.ctx.state === "suspended") this.ctx.resume().catch(() => {});
-        }
-        if ("speechSynthesis" in window) {
-          try { window.speechSynthesis.speak(new SpeechSynthesisUtterance("")); } catch {}
-        }
-      },
-      chime(freq = 523.25, dur = 0.12, delay = 0) {
-        if (state.muted) return;
-        const AC = window.AudioContext || window.webkitAudioContext;
-        if (!AC) return;
-        if (!this.ctx) this.ctx = new AC();
-        if (this.ctx.state === "suspended") this.ctx.resume().catch(() => {});
-        const now = this.ctx.currentTime + delay;
-        const osc = this.ctx.createOscillator();
-        const gain = this.ctx.createGain();
-        osc.type = "sine";
-        osc.frequency.setValueAtTime(freq, now);
-        gain.gain.setValueAtTime(0.045, now);
-        gain.gain.exponentialRampToValueAtTime(0.001, now + dur);
-        osc.connect(gain);
-        gain.connect(this.ctx.destination);
-        osc.start(now);
-        osc.stop(now + dur);
-      },
-      pass() {
-        this.chime(523.25, 0.15, 0);
-        this.chime(659.25, 0.22, 0.1);
-      }
-    };
-
-    document.addEventListener("pointerdown", () => Sound.unlock(), { once: true });
-
-    function speakEn(text) {
-      Sound.unlock();
-      if (!("speechSynthesis" in window)) {
-        showToast(T().toastNoTts);
-        return;
-      }
-      window.speechSynthesis.cancel();
-      const utt = new SpeechSynthesisUtterance(String(text).trim());
-      utt.lang = "en-US";
-      utt.rate = 0.94;
-      window.speechSynthesis.speak(utt);
-    }
-
-    // =========================================================================
-    // 6. DECK BUILDER (4 MODES)
-    // =========================================================================
-    function getWeeklyPool() {
-      const seen = new Set();
-      const out = [];
-      DAYS.forEach((d) => {
-        CURRICULUM[d].items.forEach((it) => {
-          const k = normalize(it.en);
-          if (!seen.has(k)) { seen.add(k); out.push(it); }
-        });
-      });
-      return out;
-    }
-
-    function buildDeck() {
-      if (state.drillMode === "daily") {
-        return shuffleArr(CURRICULUM[state.activeDay].items);
-      }
-      if (state.drillMode === "weekly") {
-        return shuffleArr(getWeeklyPool());
-      }
-      if (state.drillMode === "mix") {
-        const wk = shuffleArr(getWeeklyPool()).slice(0, 15);
-        const allUnseen = [];
-        DAYS.forEach((d) => {
-          (UNSEEN_POOL[d] || []).forEach((u) => {
-            allUnseen.push({
-              ...u,
-              tag: { ko: `누적 신규 · Day ${d}`, zh: `累计新题 · Day ${d}` },
-              isNew: true
-            });
-          });
-        });
-        return shuffleArr([...wk, ...shuffleArr(allUnseen).slice(0, 10)]);
-      }
-      if (state.drillMode === "unseen") {
-        const list = (UNSEEN_POOL[state.activeDay] || []).map((u) => ({
-          ...u,
-          tag: { ko: `당일 신규 · Day ${state.activeDay}`, zh: `当日新题 · Day ${state.activeDay}` },
-          isNew: true
-        }));
-        return shuffleArr(list);
-      }
-      return shuffleArr(CURRICULUM[state.activeDay].items);
-    }
-
-    function shuffleDeck(notify = false) {
-      stopTimer();
-      currentDeck = buildDeck();
-      cardIdx = 0;
-      roundTotal = 0;
-      roundCorrect = 0;
-      renderDrillCard();
-      updateStatsBar();
-      if (notify) showToast(T().toastShuffled(currentDeck.length));
-    }
-
-    // =========================================================================
-    // 7. LANGUAGE SWITCH & RENDERING
-    // =========================================================================
-    function setLanguage(lang) {
-      if (state.lang === lang) return;
-      state.lang = lang;
-      saveState();
-      renderAll();
-    }
-
-    function applyStaticLabels() {
-      const t = T();
-      document.documentElement.lang = state.lang === "zh" ? "zh-CN" : "ko";
-      document.title = t.docTitle;
-      document.getElementById("hdrTitle").textContent = t.hdrTitle;
-      document.getElementById("hdrSub").textContent = t.hdrSub;
-      document.getElementById("muteBtn").textContent = state.muted ? t.soundOff : t.soundOn;
-      document.getElementById("backupBtn").textContent = t.backupBtn;
-      document.getElementById("resetBtn").textContent = t.resetBtn;
-      document.getElementById("lblStatAcc").textContent = t.statAcc;
-      document.getElementById("lblStatCombo").textContent = t.statCombo;
-      document.getElementById("lblStatTrophy").textContent = t.statTrophy;
-      document.getElementById("lblStatWeak").textContent = t.statWeak;
-      document.getElementById("shelfNote").textContent = t.shelfNote;
-      document.getElementById("drillSectionTitle").textContent = t.drillTitle;
-      document.getElementById("shuffleBtn").textContent = t.shuffle;
-      document.getElementById("modeDailyBtn").textContent = t.modeDaily;
-      document.getElementById("modeWeeklyBtn").textContent = t.modeWeekly;
-      document.getElementById("modeMixBtn").textContent = t.modeMix;
-      document.getElementById("modeUnseenBtn").textContent = t.modeUnseen;
-      document.getElementById("speedUnlimitedBtn").textContent = t.unlimited;
-      document.getElementById("drillTypingInput").placeholder = t.typingPlaceholder;
-      document.getElementById("checkTypedBtn").textContent = t.checkBtn;
-      document.getElementById("startTimerBtn").textContent = t.startTimer;
-      document.getElementById("judgeOBtn").textContent = t.judgeO;
-      document.getElementById("judgeXBtn").textContent = t.judgeX;
-      document.getElementById("speakBtn").textContent = t.speak;
-      document.getElementById("nextBtn").textContent = t.next;
-      document.getElementById("relayTriggerTitle").textContent = t.relayTrigger;
-      document.getElementById("quizSectionTitle").textContent = t.quizTitle;
-      document.getElementById("lblQuizScore").textContent = t.quizScore;
-      document.getElementById("gradeAllBtn").textContent = t.gradeAll;
-      document.getElementById("resetQuizBtn").textContent = t.resetQuiz;
-      document.getElementById("weakTitle").textContent = t.weakTitle;
-      document.getElementById("retryWeakBtn").textContent = t.retryWeak;
-      document.getElementById("backToDayBtn").textContent = t.backToDay;
-      document.getElementById("footerText").textContent = t.footer;
-      document.getElementById("modalOkBtn").textContent = t.confirm;
-      document.getElementById("backupModalTitle").textContent = t.backupTitle;
-      document.getElementById("backupModalDesc").textContent = t.backupDesc;
-      document.getElementById("backupCloseBtn").textContent = t.close;
-      document.getElementById("exportJsonBtn").textContent = t.exportJson;
-      document.getElementById("importJsonBtn").textContent = t.importJson;
-
-      document.querySelectorAll("#langToggleGroup .seg-btn").forEach((b) => {
-        b.classList.toggle("active", b.dataset.lang === state.lang);
-      });
-    }
-
-    function renderAll() {
-      applyStaticLabels();
-      updateStatsBar();
-      renderTabs();
-      renderTrophyShelf();
-
-      if (state.viewMode === "weak") {
-        document.getElementById("dayView").classList.add("hidden");
-        document.getElementById("weakView").classList.remove("hidden");
-        renderWeaknessList();
-      } else {
-        document.getElementById("weakView").classList.add("hidden");
-        document.getElementById("dayView").classList.remove("hidden");
-        renderDayView();
-      }
-      saveState();
-    }
-
-    function updateStatsBar() {
-      const pct = roundTotal > 0 ? Math.round((roundCorrect / roundTotal) * 100) : 0;
-      document.getElementById("statAcc").textContent = `${pct}% (${roundCorrect}/${roundTotal})`;
-      document.getElementById("statCombo").textContent = state.combo;
-
+    function calcWeekStats(w) {
+      const data = readWeekData(w.storageKey);
       let earned = 0;
-      DAYS.forEach((d) => {
-        const tr = state.trophies[d] || {};
+      const dayStates = w.days.map((d) => {
+        const tr = (data && data.trophies && data.trophies[d]) || {};
         if (tr.r1) earned++;
         if (tr.r2) earned++;
+        return { d, r1: !!tr.r1, r2: !!tr.r2 };
       });
-      document.getElementById("statTrophy").textContent = `${earned} / 10`;
-      document.getElementById("statWeak").textContent = state.weaknesses.length;
+      const weak = data && Array.isArray(data.weaknesses) ? data.weaknesses.length : 0;
+      return { earned, max: w.days.length * 2, weak, dayStates };
     }
 
-    function renderTabs() {
-      const nav = document.getElementById("dayTabs");
-      const lang = state.lang;
-      const t = T();
-      const dayHtml = DAYS.map((d) => {
-        const info = CURRICULUM[d];
-        const tr = state.trophies[d] || {};
-        const active = state.viewMode === "day" && state.activeDay === d;
-        return `
-          <button type="button" class="day-tab ${active ? "active" : ""}" onclick="switchToDay(${d})">
-            <span>Day ${d} · ${info.sub[lang]}</span>
-            <span class="tab-badge ${tr.r1 ? "r1" : ""}">1</span>
-            <span class="tab-badge ${tr.r2 ? "r2" : ""}">2</span>
-          </button>
-        `;
-      }).join("");
-
-      const weakActive = state.viewMode === "weak";
-      nav.innerHTML = dayHtml + `
-        <button type="button" class="day-tab weak-tab ${weakActive ? "active" : ""}" onclick="switchToWeak()">
-          ${t.weakTab} (${state.weaknesses.length})
-        </button>
-      `;
-    }
-
-    function renderTrophyShelf() {
-      const t = T();
-      const shelf = document.getElementById("trophyShelf");
-      shelf.innerHTML = DAYS.map((d) => {
-        const tr = state.trophies[d] || {};
-        const cls = tr.r2 ? "r2" : tr.r1 ? "r1" : "";
-        const label = tr.r2 ? t.r2 : tr.r1 ? t.r1 : t.notPassed;
-        return `<div class="shelf-chip ${cls}">Day ${d} · ${label}</div>`;
-      }).join("");
-    }
-
-    function switchToDay(d) {
-      stopTimer();
-      state.viewMode = "day";
-      state.activeDay = d;
-      currentDeck = buildDeck();
-      cardIdx = 0;
-      roundTotal = 0;
-      roundCorrect = 0;
-      renderAll();
-    }
-
-    function switchToWeak() {
-      stopTimer();
-      state.viewMode = "weak";
-      renderAll();
-    }
-
-    function renderDayView() {
-      const info = CURRICULUM[state.activeDay];
-      const lang = state.lang;
-      const t = T();
-
-      document.getElementById("dayHeading").textContent = info.title[lang];
-      document.getElementById("formulaGrid").innerHTML = info.formulas.map((f) => `
-        <div class="sub-box">
-          <span class="formula-badge">${f.badge[lang]}</span>
-          <div class="formula-code">${f.code}</div>
-          <p class="formula-note">${f.note[lang]}</p>
-        </div>
-      `).join("");
-
-      document.querySelectorAll("#modeGroup .seg-btn").forEach((b) => {
-        b.classList.toggle("active", b.dataset.mode === state.drillMode);
-      });
-      document.querySelectorAll("#speedGroup .seg-btn").forEach((b) => {
-        b.classList.toggle("active", Number(b.dataset.sec) === Number(state.speedSec));
-      });
-
-      const inputBtn = document.getElementById("inputModeBtn");
-      inputBtn.textContent = state.typingMode ? t.typingOn : t.typingOff;
-      inputBtn.classList.toggle("btn-active", state.typingMode);
-      document.getElementById("typingRow").classList.toggle("hidden", !state.typingMode);
-
-      if (!currentDeck.length) currentDeck = buildDeck();
-      renderDrillCard();
-
-      document.getElementById("relayBody").classList.toggle("hidden", !state.relayOpen);
-      document.getElementById("relayToggleText").textContent = state.relayOpen ? t.fold : t.unfold;
-      document.getElementById("relayBody").classList.toggle("blind-on", state.blindMode);
-      const bBtn = document.getElementById("blindBtn");
-      bBtn.textContent = state.blindMode ? t.blindOn : t.blindOff;
-      bBtn.classList.toggle("btn-active", state.blindMode);
-      document.getElementById("relayGrid").innerHTML = info.items.map((it, i) => `
-        <div class="relay-item">
-          <div>
-            <div class="relay-en">
-              <span style="color:var(--muted); font-size:12px; margin-right:4px;">${i + 1}.</span>
-              <span class="mask-en" onclick="this.classList.toggle('is-revealed')">${it.en}</span>
-            </div>
-            <div class="relay-sub">${it[lang]}</div>
-          </div>
-          <button type="button" class="btn btn-sm" onclick="speakEn('${escAttr(it.en)}')">${t.speakShort}</button>
-        </div>
-      `).join("");
-
-      renderQuizzes();
-    }
-
-    // =========================================================================
-    // 8. DRILL RUNTIME & TIMER
-    // =========================================================================
-    function stopTimer() {
-      if (timerId) { clearInterval(timerId); timerId = null; }
-    }
-
-    function renderDrillCard() {
-      stopTimer();
-      if (!currentDeck.length) currentDeck = buildDeck();
-      if (cardIdx >= currentDeck.length) cardIdx = 0;
-      const item = currentDeck[cardIdx];
-      const lang = state.lang;
-      const t = T();
-
-      document.getElementById("drillProgress").textContent = `${t.sentence} ${cardIdx + 1} / ${currentDeck.length}`;
-      const limit = Number(state.speedSec);
-      remainingSec = limit;
-      document.getElementById("drillTimerText").textContent = limit === 0 ? t.unlimited : `${t.timeLeft}: ${limit.toFixed(1)}s`;
-      const fill = document.getElementById("drillTimerFill");
-      fill.style.width = "100%";
-      fill.classList.remove("urgent");
-
-      const tagText = typeof item.tag === "string" ? item.tag : item.tag[lang];
-      const badge = document.getElementById("drillOriginBadge");
-      badge.textContent = tagText || `Day ${state.activeDay}`;
-      badge.className = "origin-badge" + (item.isNew ? " new-tag" : "");
-
-      document.getElementById("drillPrompt").textContent = item[lang];
-
-      const hintEl = document.getElementById("drillHintBadge");
-      const hList = item.hints ? item.hints[lang] : [];
-      if (hList && hList.length > 0) {
-        hintEl.textContent = `[${t.hintPrefix}: ${hList.join(" / ")}]`;
-        hintEl.classList.remove("hidden");
-      } else {
-        hintEl.classList.add("hidden");
-      }
-
-      const inp = document.getElementById("drillTypingInput");
-      if (inp) inp.value = "";
-
-      const box = document.getElementById("drillAnswerBox");
-      box.classList.remove("revealed");
-      document.getElementById("drillPlaceholder").textContent = t.placeholder;
-      document.getElementById("drillPlaceholder").classList.remove("hidden");
-      document.getElementById("drillEnAnswer").classList.add("hidden");
-      document.getElementById("drillTip").classList.add("hidden");
-      document.getElementById("drillTypedFeedback").classList.add("hidden");
-      document.getElementById("drillEnAnswer").textContent = item.en;
-      const tipText = typeof item.tip === "string" ? item.tip : item.tip[lang];
-      document.getElementById("drillTip").textContent = tipText;
-      document.getElementById("revealBtn").textContent = t.reveal;
-    }
-
-    function startTimer() {
-      Sound.unlock();
-      stopTimer();
-      const t = T();
-      const limit = Number(state.speedSec);
-      if (limit === 0) {
-        document.getElementById("drillTimerText").textContent = t.unlimitedRunning;
+    async function detectAvailability() {
+      if (!isHttp) {
+        WEEKS.forEach((w) => { availability[w.num] = !w.optional; });
+        render();
         return;
       }
-      remainingSec = limit;
-      const fill = document.getElementById("drillTimerFill");
-      const text = document.getElementById("drillTimerText");
-      timerId = setInterval(() => {
-        remainingSec = Math.max(0, remainingSec - 0.1);
-        const pct = (remainingSec / limit) * 100;
-        fill.style.width = `${pct}%`;
-        text.textContent = `${t.timeLeft}: ${remainingSec.toFixed(1)}s`;
-        if (pct <= 35) fill.classList.add("urgent");
-        if (remainingSec <= 0) {
-          stopTimer();
-          revealAnswer();
-          document.getElementById("revealBtn").textContent = t.timeUpReveal;
+      await Promise.all(WEEKS.map(async (w) => {
+        try {
+          const res = await fetch(w.file, { method: "HEAD", cache: "no-store" });
+          availability[w.num] = res.ok;
+        } catch {
+          availability[w.num] = false;
         }
-      }, 100);
+      }));
+      render();
     }
 
-    function revealAnswer() {
-      stopTimer();
-      document.getElementById("drillAnswerBox").classList.add("revealed");
-      document.getElementById("drillPlaceholder").classList.add("hidden");
-      document.getElementById("drillEnAnswer").classList.remove("hidden");
-      document.getElementById("drillTip").classList.remove("hidden");
-    }
+    function render() {
+      document.getElementById("btnKo").classList.toggle("active", lang === "ko");
+      document.getElementById("btnZh").classList.toggle("active", lang === "zh");
+      document.getElementById("hdrEyebrow").textContent = t("eyebrow");
+      document.getElementById("hdrTitle").textContent = t("title");
+      document.getElementById("hdrSub").textContent = t("sub");
+      document.getElementById("btnExport").textContent = t("exportBtn");
+      document.getElementById("btnImport").textContent = t("importBtn");
+      document.getElementById("btnReset").textContent = t("resetBtn");
+      document.getElementById("lblActiveWeeks").textContent = t("activeWeeks");
+      document.getElementById("lblTrophies").textContent = t("trophies");
+      document.getElementById("lblWeak").textContent = t("weak");
+      document.getElementById("lblRate").textContent = t("rate");
+      document.getElementById("lblProgress").textContent = t("progress");
+      document.getElementById("noticeBox").textContent = isHttp ? t("noticeHttp") : t("noticeFile");
+      document.getElementById("footerText").textContent = t("footer");
 
-    function checkTypedDrill() {
-      const val = document.getElementById("drillTypingInput").value.trim();
-      const item = currentDeck[cardIdx];
-      revealAnswer();
-      const fb = document.getElementById("drillTypedFeedback");
-      const ok = normalize(val) === normalize(item.en);
-      fb.className = `input-feedback ${ok ? "ok" : "no"}`;
-      fb.textContent = ok ? T().toastTypedOk : T().toastTypedNo(val);
-      fb.classList.remove("hidden");
-      if (ok) Sound.chime(587.33, 0.1, 0);
-    }
+      const visibleWeeks = WEEKS.filter((w) => !w.optional || availability[w.num]);
+      let activeCount = 0;
+      let totalEarned = 0;
+      let totalMax = 0;
+      let totalWeak = 0;
 
-    function speakCurrent() {
-      if (currentDeck.length) speakEn(currentDeck[cardIdx].en);
-    }
-
-    function nextCard() {
-      if (!currentDeck.length) return;
-      cardIdx = (cardIdx + 1) % currentDeck.length;
-      renderDrillCard();
-    }
-
-    function judgeCard(isCorrect) {
-      Sound.unlock();
-      stopTimer();
-      const item = currentDeck[cardIdx];
-      roundTotal++;
-      if (isCorrect) {
-        roundCorrect++;
-        state.combo++;
-        Sound.chime(587.33, 0.1, 0);
-        state.weaknesses = state.weaknesses.filter((w) => normalize(w.en) !== normalize(item.en));
-      } else {
-        state.combo = 0;
-        if (!state.weaknesses.some((w) => normalize(w.en) === normalize(item.en))) {
-          state.weaknesses.unshift({
-            tag: item.tag || { ko: `Day ${state.activeDay}`, zh: `Day ${state.activeDay}` },
-            ko: item.ko,
-            zh: item.zh,
-            en: item.en,
-            tip: item.tip,
-            hints: item.hints || null
-          });
-        }
-        showToast(T().toastWeakSaved);
-      }
-
-      evaluateTrophies();
-      saveState();
-      updateStatsBar();
-      renderTabs();
-      renderTrophyShelf();
-      nextCard();
-    }
-
-    function evaluateTrophies() {
-      if (state.drillMode !== "daily") return;
-      if (roundTotal < 5) return;
-      const pct = (roundCorrect / roundTotal) * 100;
-      const d = state.activeDay;
-      if (!state.trophies[d]) state.trophies[d] = { r1: false, r2: false };
-      const sec = Number(state.speedSec);
-
-      if (pct >= 70 && (sec === 5 || sec === 1.2) && !state.trophies[d].r1) {
-        state.trophies[d].r1 = true;
-        openTrophyModal("r1", "1ST PASS", T().modalR1Title(d), T().modalR1Desc(Math.round(pct), sec));
-      } else if (pct >= 85 && sec === 1.2 && !state.trophies[d].r2) {
-        state.trophies[d].r2 = true;
-        openTrophyModal("r2", "2ND MASTER", T().modalR2Title(d), T().modalR2Desc(Math.round(pct)));
-      }
-    }
-
-    function openTrophyModal(tier, badgeText, title, desc) {
-      const b = document.getElementById("modalCertBadge");
-      b.className = `cert-badge ${tier}`;
-      b.textContent = badgeText;
-      document.getElementById("modalTitle").textContent = title;
-      document.getElementById("modalDesc").textContent = desc;
-      document.getElementById("trophyModal").classList.remove("hidden");
-      Sound.pass();
-    }
-
-    function closeModal(id) {
-      document.getElementById(id).classList.add("hidden");
-    }
-
-    // =========================================================================
-    // 9. 3-TYPE MIXED QUIZ (CHOICE / FIX / SCRAMBLE)
-    // =========================================================================
-    function renderQuizzes() {
-      const d = state.activeDay;
-      const quizzes = CURRICULUM[d].quizzes;
-      const lang = state.lang;
-      const t = T();
-      const grid = document.getElementById("quizGrid");
-      let graded = 0;
-      let correct = 0;
-
-      grid.innerHTML = quizzes.map((q, idx) => {
-        const key = `${d}_${idx}`;
-        const val = state.quizInputs[key] || "";
-        const res = state.quizResults[key];
-        if (res !== undefined) {
-          graded++;
-          if (res === true) correct++;
+      const cardsHtml = visibleWeeks.map((w) => {
+        const isLive = !!availability[w.num];
+        const stats = calcWeekStats(w);
+        if (isLive) {
+          activeCount++;
+          totalEarned += stats.earned;
+          totalMax += stats.max;
+          totalWeak += stats.weak;
         }
 
-        const label = q.type === "choice" ? t.typeChoice : q.type === "fix" ? t.typeFix : t.typeScramble;
-        let body = "";
-
-        if (q.type === "choice") {
-          body = `<div class="mcq-list">` + q.options.map((opt) => {
-            let cls = "mcq-opt";
-            if (res !== undefined) {
-              if (q.answers.includes(opt)) cls += " correct";
-              else if (val === opt) cls += " wrong";
-            } else if (val === opt) {
-              cls += " selected";
-            }
-            return `<button type="button" class="${cls}" onclick="pickChoice(${d}, ${idx}, '${escAttr(opt)}')">${opt}</button>`;
-          }).join("") + `</div>`;
-        } else if (q.type === "scramble") {
-          const picked = state.scramblePicked[key] || [];
-          body = `
-            <div class="chip-tray">
-              ${picked.length
-                ? picked.map((ci, pi) => `<button type="button" class="chip picked" onclick="unpickChip('${key}', ${pi})">${q.chips[ci]}</button>`).join("")
-                : `<span style="font-size:12px; color:var(--muted);">${t.chipHint}</span>`}
-            </div>
-            <div class="chip-pool">
-              ${q.chips.map((ch, ci) => `<button type="button" class="chip" ${picked.includes(ci) ? "disabled" : ""} onclick="pickChip('${key}', ${ci})">${ch}</button>`).join("")}
-            </div>
-            <div style="display:flex; gap:6px;">
-              <button type="button" class="btn btn-sm btn-primary" onclick="gradeSingle(${d}, ${idx})">${t.checkBtn}</button>
-              <button type="button" class="btn btn-sm" onclick="clearScramble('${key}')">${t.clearChip}</button>
-            </div>
-          `;
-        } else {
-          body = `
-            <div style="display:flex; gap:6px; flex-wrap:wrap;">
-              <input type="text" class="text-input" value="${escAttr(val)}" oninput="setWrite('${key}', this.value)" onkeydown="if(event.key==='Enter') gradeSingle(${d}, ${idx})" placeholder="${t.fixPlaceholder}" />
-              <button type="button" class="btn btn-sm btn-primary" onclick="gradeSingle(${d}, ${idx})">${t.checkBtn}</button>
-            </div>
-          `;
-        }
-
-        let fb = "";
-        if (res === true) {
-          fb = `<div class="quiz-fb ok"><strong>${t.correctLabel}:</strong> ${q.answers[0]}<div class="exp">${q.exp[lang]}</div></div>`;
-        } else if (res === false) {
-          fb = `<div class="quiz-fb no"><strong>${t.modelLabel}:</strong> ${q.answers[0]}<div class="exp">${q.exp[lang]}</div></div>`;
-        }
+        const chips = stats.dayStates.map((ds) => {
+          const cls = ds.r2 ? "r2" : ds.r1 ? "r1" : "";
+          const mark = ds.r2 ? "★★" : ds.r1 ? "★" : "";
+          return `<span class="day-chip ${cls}">D${ds.d}${mark ? " " + mark : ""}</span>`;
+        }).join("");
 
         return `
-          <div class="quiz-card">
-            <span class="quiz-tag">Q${idx + 1} · ${label}</span>
-            <div class="quiz-prompt">${q.prompt[lang]}</div>
-            ${body}
-            ${fb}
-          </div>
-        `;
-      }).join("");
-
-      const pill = document.getElementById("quizScorePill");
-      if (graded > 0) {
-        pill.classList.remove("hidden");
-        document.getElementById("quizScoreText").textContent = `${correct} / ${quizzes.length}`;
-      } else {
-        pill.classList.add("hidden");
-      }
-    }
-
-    function pickChoice(d, idx, opt) { state.quizInputs[`${d}_${idx}`] = opt; gradeSingle(d, idx); }
-    function setWrite(key, val) { state.quizInputs[key] = val; saveState(); }
-    function pickChip(key, ci) {
-      if (!state.scramblePicked[key]) state.scramblePicked[key] = [];
-      state.scramblePicked[key].push(ci);
-      saveState();
-      renderQuizzes();
-    }
-    function unpickChip(key, pi) { state.scramblePicked[key].splice(pi, 1); saveState(); renderQuizzes(); }
-    function clearScramble(key) { state.scramblePicked[key] = []; delete state.quizResults[key]; saveState(); renderQuizzes(); }
-
-    function gradeSingle(d, idx) {
-      const q = CURRICULUM[d].quizzes[idx];
-      const key = `${d}_${idx}`;
-      let userText = state.quizInputs[key] || "";
-      if (q.type === "scramble") {
-        userText = (state.scramblePicked[key] || []).map((ci) => q.chips[ci]).join(" ");
-      }
-      const ok = q.answers.some((a) => normalize(a) === normalize(userText));
-      state.quizResults[key] = ok;
-      if (ok) Sound.chime(587.33, 0.1, 0);
-      saveState();
-      renderQuizzes();
-    }
-
-    function gradeAllQuizzes() {
-      const d = state.activeDay;
-      const quizzes = CURRICULUM[d].quizzes;
-      let okCount = 0;
-      quizzes.forEach((q, idx) => {
-        const key = `${d}_${idx}`;
-        let userText = state.quizInputs[key] || "";
-        if (q.type === "scramble") {
-          userText = (state.scramblePicked[key] || []).map((ci) => q.chips[ci]).join(" ");
-        }
-        const ok = q.answers.some((a) => normalize(a) === normalize(userText));
-        state.quizResults[key] = ok;
-        if (ok) okCount++;
-      });
-      saveState();
-      renderQuizzes();
-      const pct = Math.round((okCount / quizzes.length) * 100);
-      if (pct >= 70) Sound.pass();
-      showToast(T().toastQuizGraded(d, okCount, quizzes.length, pct));
-    }
-
-    function resetDayQuizzes() {
-      const d = state.activeDay;
-      CURRICULUM[d].quizzes.forEach((_, idx) => {
-        const key = `${d}_${idx}`;
-        delete state.quizInputs[key];
-        delete state.quizResults[key];
-        delete state.scramblePicked[key];
-      });
-      saveState();
-      renderQuizzes();
-      showToast(T().toastQuizReset);
-    }
-
-    // =========================================================================
-    // 10. WEAKNESS BOX & CONTROLS
-    // =========================================================================
-    function renderWeaknessList() {
-      const list = document.getElementById("weakList");
-      const lang = state.lang;
-      const t = T();
-      const wb = document.getElementById("weakBlindBtn");
-      wb.textContent = state.weakBlind ? t.blindOn : t.blindOff;
-      wb.classList.toggle("btn-active", state.weakBlind);
-      list.classList.toggle("blind-on", state.weakBlind);
-
-      if (!state.weaknesses.length) {
-        list.innerHTML = `<div style="text-align:center; padding:32px 0; font-size:14px; color:var(--muted);">${t.noWeak}</div>`;
-        return;
-      }
-
-      list.innerHTML = state.weaknesses.map((w, i) => {
-        const tagText = typeof w.tag === "string" ? w.tag : w.tag[lang];
-        const tipText = typeof w.tip === "string" ? w.tip : w.tip[lang];
-        const hList = w.hints ? w.hints[lang] : [];
-        return `
-          <div class="weak-item">
+          <article class="week-card ${isLive ? "ready" : "pending"}">
             <div>
-              <div style="font-size:11px; font-weight:700; color:var(--muted); margin-bottom:2px;">${tagText}</div>
-              <div style="font-size:15px; font-weight:600; color:var(--ink);">${w[lang] || w.ko}</div>
-              ${hList && hList.length ? `<div class="hint-badge" style="margin:4px 0;">[${t.hintPrefix}: ${hList.join(" / ")}]</div>` : ""}
-              <div style="font-size:15px; font-weight:700; color:var(--accent); margin-top:2px;">
-                <span class="mask-en" onclick="this.classList.toggle('is-revealed')">${w.en}</span>
+              <div class="card-top">
+                <span class="tier-badge">${w.tier}</span>
+                <span class="status-pill ${isLive ? "live" : "wait"}">${isLive ? t("live") : t("wait")}</span>
               </div>
-              <div style="font-size:12.5px; color:var(--muted); margin-top:3px;">${tipText}</div>
+              <h2 class="week-title">${lang === "zh" ? w.titleZh : w.titleKo}</h2>
+              <p class="week-desc">${lang === "zh" ? w.descZh : w.descKo}</p>
+              <div class="day-dots">${chips}</div>
             </div>
-            <div style="display:flex; gap:6px; flex-wrap:wrap;">
-              <button type="button" class="btn btn-sm" onclick="speakEn('${escAttr(w.en)}')">${t.speakShort}</button>
-              <button type="button" class="btn btn-sm btn-pass" onclick="resolveWeakness(${i})">${t.resolved}</button>
+            <div class="card-footer">
+              <div class="card-stats">
+                <span>${t("trophyLbl")} <strong>${stats.earned} / ${stats.max}</strong></span>
+                <span>${t("weakLbl")} <strong class="${stats.weak > 0 ? "brick" : ""}">${stats.weak}</strong></span>
+              </div>
+              ${isLive
+                ? `<a class="btn btn-primary" href="${w.file}">${t("openBtn")} →</a>`
+                : `<span class="btn" style="cursor:default; opacity:0.6;">${t("waitBtn")}</span>`}
             </div>
-          </div>
+          </article>
         `;
       }).join("");
+
+      document.getElementById("weekGrid").innerHTML = cardsHtml;
+      const maxSlots = visibleWeeks.length;
+      const rate = totalMax > 0 ? Math.round((totalEarned / totalMax) * 100) : 0;
+
+      document.getElementById("valActiveWeeks").textContent = `${activeCount} / ${maxSlots}`;
+      document.getElementById("valTrophies").textContent = `${totalEarned} / ${totalMax}`;
+      document.getElementById("valWeak").textContent = String(totalWeak);
+      document.getElementById("valRate").textContent = `${rate}%`;
+      document.getElementById("valProgressText").textContent = `${rate}%`;
+      document.getElementById("progressFill").style.width = `${rate}%`;
     }
 
-    function practiceWeaknesses() {
-      if (!state.weaknesses.length) {
-        showToast(T().toastNoWeak);
-        return;
-      }
-      currentDeck = shuffleArr(state.weaknesses);
-      cardIdx = 0;
-      roundTotal = 0;
-      roundCorrect = 0;
-      state.viewMode = "day";
-      renderAll();
-      showToast(T().toastWeakLoaded(currentDeck.length));
-    }
-
-    function resolveWeakness(i) {
-      state.weaknesses.splice(i, 1);
-      renderAll();
-      showToast(T().toastWeakResolved);
-    }
-
-    function toggleWeakBlind() { state.weakBlind = !state.weakBlind; saveState(); renderWeaknessList(); }
-    function toggleBlindMode() { state.blindMode = !state.blindMode; saveState(); renderDayView(); }
-    function toggleRelay() { state.relayOpen = !state.relayOpen; saveState(); renderDayView(); }
-    function toggleInputMode() { state.typingMode = !state.typingMode; saveState(); renderDayView(); }
-    function toggleMute() { state.muted = !state.muted; saveState(); renderAll(); }
-
-    document.getElementById("modeGroup").addEventListener("click", (e) => {
-      const btn = e.target.closest(".seg-btn");
-      if (!btn) return;
-      state.drillMode = btn.dataset.mode;
-      shuffleDeck(false);
-      renderAll();
-    });
-
-    document.getElementById("speedGroup").addEventListener("click", (e) => {
-      const btn = e.target.closest(".seg-btn");
-      if (!btn) return;
-      state.speedSec = Number(btn.dataset.sec);
-      roundTotal = 0;
-      roundCorrect = 0;
-      renderAll();
-    });
-
-    // =========================================================================
-    // 11. JSON BACKUP / IMPORT / RESET
-    // =========================================================================
-    function openBackupModal() {
-      document.getElementById("backupStatus").textContent = `${T().storageKeyLabel}: ${STORAGE_KEY}`;
-      document.getElementById("backupModal").classList.remove("hidden");
-    }
-
-    function exportJSON() {
-      const blob = new Blob([JSON.stringify(state, null, 2)], { type: "application/json" });
+    function exportAllJSON() {
+      const payload = {
+        exportedAt: new Date().toISOString(),
+        lang,
+        weeks: {}
+      };
+      WEEKS.forEach((w) => {
+        const d = readWeekData(w.storageKey);
+        if (d) payload.weeks[w.storageKey] = d;
+      });
+      const blob = new Blob([JSON.stringify(payload, null, 2)], { type: "application/json" });
       const url = URL.createObjectURL(blob);
       const a = document.createElement("a");
       a.href = url;
-      a.download = "week1_tier1_bilingual_local_v4_1.json";
+      a.download = "couple_workbook_all_backup.json";
       a.click();
       URL.revokeObjectURL(url);
-      showToast(T().toastExported);
+      showToast(t("toastExport"));
     }
 
-    function triggerImportJSON() {
-      document.getElementById("importFileInput").click();
-    }
-
-    document.getElementById("importFileInput").addEventListener("change", (e) => {
+    document.getElementById("importAllInput").addEventListener("change", (e) => {
       const file = e.target.files[0];
       if (!file) return;
       const reader = new FileReader();
       reader.onload = (ev) => {
         try {
           const parsed = JSON.parse(ev.target.result);
-          state = { ...defaultState(), ...parsed };
-          if (!DAYS.includes(state.activeDay)) state.activeDay = 1;
-          if (state.lang !== "ko" && state.lang !== "zh") state.lang = "ko";
-          currentDeck = buildDeck();
-          saveState();
-          renderAll();
-          closeModal("backupModal");
-          showToast(T().toastImported);
+          if (!parsed || typeof parsed.weeks !== "object") throw new Error("invalid");
+          Object.keys(parsed.weeks).forEach((k) => {
+            if (WEEKS.some((w) => w.storageKey === k)) {
+              localStorage.setItem(k, JSON.stringify(parsed.weeks[k]));
+            }
+          });
+          if (parsed.lang === "ko" || parsed.lang === "zh") {
+            lang = parsed.lang;
+            localStorage.setItem(LANG_KEY, lang);
+          }
+          render();
+          showToast(t("toastImport"));
         } catch {
-          showToast(T().toastInvalidJson);
+          showToast(t("toastBadJson"));
         }
       };
       reader.readAsText(file);
@@ -2327,25 +759,23 @@
     function handleResetAll() {
       if (!resetArmed) {
         resetArmed = true;
-        showToast(T().toastResetArm);
+        showToast(t("toastResetArm"));
         setTimeout(() => { resetArmed = false; }, 3500);
         return;
       }
-      stopTimer();
-      localStorage.removeItem(STORAGE_KEY);
-      state = defaultState();
-      currentDeck = buildDeck();
-      cardIdx = 0;
-      roundTotal = 0;
-      roundCorrect = 0;
+      WEEKS.forEach((w) => {
+        try { localStorage.removeItem(w.storageKey); } catch {}
+      });
       resetArmed = false;
-      renderAll();
-      showToast(T().toastResetDone);
+      render();
+      showToast(t("toastResetDone"));
     }
 
     // Boot
-    currentDeck = buildDeck();
-    renderAll();
+    document.documentElement.lang = lang === "zh" ? "zh-CN" : "ko";
+    WEEKS.forEach((w) => { availability[w.num] = w.num <= 4; });
+    render();
+    detectAvailability();
   </script>
 </body>
 </html>
